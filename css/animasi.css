@@ -1,0 +1,238 @@
+/* css/horizon.css — hero "Rise above the horizon" (tema Spider-Man) */
+
+.horizon-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #ffffff;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  box-sizing: border-box;
+}
+
+.horizon-hero *,
+.horizon-hero *::before,
+.horizon-hero *::after {
+  box-sizing: border-box;
+}
+
+/* Garis horizon bercahaya di bagian paling bawah (merah) */
+.horizon-hero::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(239, 68, 68, 0.4) 25%,
+    rgba(185, 28, 28, 0.9) 50%,
+    rgba(239, 68, 68, 0.4) 75%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 24px 6px rgba(220, 38, 38, 0.28),
+    0 -12px 48px 12px rgba(244, 63, 94, 0.14);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.horizon-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.horizon-content {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 36px 56px;
+}
+
+/* =========================================================
+   ANIMASI MASUK KONTEN (DURASI LEBIH LAMA & DRAMATIS)
+   ========================================================= */
+@keyframes horizonRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(42px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Kondisi awal sebelum loading screen selesai */
+.horizon-title,
+.horizon-desc,
+.horizon-actions,
+.cswap {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+/* Baru berjalan setelah body mendapat kelas .page-loaded (total ~2.5 detik) */
+body.page-loaded .horizon-title {
+  animation: horizonRevealUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+body.page-loaded .cswap {
+  animation: horizonRevealUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+
+body.page-loaded .horizon-desc {
+  animation: horizonRevealUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+}
+
+body.page-loaded .horizon-actions {
+  animation: horizonRevealUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.15s forwards;
+}
+
+/* Aksesibilitas untuk user yang mematikan animasi di OS */
+@media (prefers-reduced-motion: reduce) {
+  .horizon-title,
+  .horizon-desc,
+  .horizon-actions,
+  .cswap {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Aksesibilitas untuk user yang mematikan animasi di OS */
+@media (prefers-reduced-motion: reduce) {
+  .horizon-title,
+  .horizon-desc,
+  .horizon-actions,
+  .cswap {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Judul merah */
+.horizon-title {
+  margin: 0 0 16px 0;
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #d7141f;
+}
+
+.horizon-desc {
+  margin: 0 0 28px 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #6b6b76;
+}
+
+.horizon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Tombol utama: latar merah + jaring laba-laba putih */
+.horizon-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background-color: #d7141f;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 52%27 width=%27200%27 height=%2752%27%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%236e0a14%27 stroke-opacity=%27.75%27 stroke-width=%272.3%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%27.95%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #ee2a33 0%, #c8101a 55%, #9c0b16 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right top, center;
+  background-size: auto 100%, 100% 100%;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(70, 0, 10, 0.6);
+  box-shadow: 0 6px 16px rgba(215, 20, 31, 0.32);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.horizon-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(215, 20, 31, 0.4);
+}
+
+.horizon-btn-primary svg {
+  transition: transform 0.2s ease;
+}
+
+.horizon-btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.horizon-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid #e4e4e7;
+  color: #18181b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.horizon-btn-secondary:hover {
+  background-color: #fff5f5;
+  border-color: #f3b4b8;
+  transform: translateY(-2px);
+}
+
+/* Responsif Mobile */
+@media (max-width: 640px) {
+  .horizon-content {
+    padding: 0 22px 44px;
+  }
+
+  .horizon-desc br {
+    display: none;
+  }
+
+  .horizon-actions {
+    width: 100%;
+  }
+
+  .horizon-btn-primary,
+  .horizon-btn-secondary {
+    padding: 12px 18px;
+    font-size: 13.5px;
+  }
+}

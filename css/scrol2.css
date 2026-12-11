@@ -1,0 +1,232 @@
+/* =========================================
+   RED GALLERY - MAIN WRAPPER
+========================================= */
+
+.redGallery-wrapper,
+.redGallery-wrapper * {
+  box-sizing: border-box;
+}
+
+.redGallery-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+
+}
+
+/* =========================================
+   MARQUEE TRACK
+========================================= */
+
+.redGallery-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: max-content;
+  will-change: transform;
+}
+
+/* =========================================
+   GALLERY CARD
+========================================= */
+
+.redGallery-card {
+  width: 260px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+/* Card aktif */
+
+.redGallery-card.redGallery-active {
+  transform: scale(1.06);
+
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.22);
+
+  z-index: 10;
+}
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.redGallery-imgBox {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+}
+
+.redGallery-imgBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  transition:
+    filter 0.4s ease,
+    transform 0.5s ease;
+}
+
+/* Blur ketika diklik */
+
+.redGallery-card.redGallery-active
+.redGallery-imgBox img {
+  filter: blur(5px) brightness(0.55);
+  transform: scale(1.08);
+}
+
+/* =========================================
+   TEXT OVERLAY
+========================================= */
+
+.redGallery-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px;
+
+  background: rgba(120, 0, 20, 0.15);
+
+  opacity: 0;
+  visibility: hidden;
+
+  z-index: 5;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+/* Overlay aktif */
+
+.redGallery-card.redGallery-active
+.redGallery-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================
+   OVERLAY CONTENT
+========================================= */
+
+.redGallery-overlayInner {
+  width: 100%;
+  text-align: center;
+}
+
+.redGallery-content {
+  opacity: 0;
+  transform: translateY(12px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s ease;
+}
+
+/* Teks muncul */
+
+.redGallery-card.redGallery-active
+.redGallery-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.12s;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.redGallery-title {
+  margin: 0 0 10px;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #ffffff;
+  line-height: 1.3;
+
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.redGallery-desc {
+  margin: 0;
+
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.95);
+
+  line-height: 1.6;
+
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   RESPONSIVE TABLET & MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .redGallery-wrapper {
+
+  }
+
+  .redGallery-track {
+    gap: 12px;
+  }
+
+  .redGallery-card {
+    width: 175px;
+    border-radius: 10px;
+  }
+
+  .redGallery-imgBox {
+    height: 120px;
+  }
+
+  .redGallery-overlay {
+    padding: 10px;
+  }
+
+  .redGallery-title {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .redGallery-desc {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICE
+========================================= */
+
+@media (hover: none) {
+  .redGallery-card {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

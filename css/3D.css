@@ -1,0 +1,62 @@
+:root{color-scheme:light;--ink:#16161d;--mute:#6f6f80;--accent:#d7141f}
+*{box-sizing:border-box}
+/*
+html,body{height:100%;margin:0}
+body{background:radial-gradient(900px 520px at 12% -8%,#efe9ff,transparent 60%),radial-gradient(800px 520px at 100% 0,#e0f3ff,transparent 60%),#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+*/
+.stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden}
+.scene{position:absolute;inset:0;margin:auto;width:calc(100% * var(--scale,.8));height:calc(100% * var(--scale,.8))}
+
+/* the character: only horizontal orbit */
+model-viewer{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:transparent;--poster-color:transparent;touch-action:pan-y;outline:none}
+
+/* DOM 3D world that mirrors the model-viewer camera */
+.world{position:absolute;inset:0;z-index:0;pointer-events:none;filter:drop-shadow(0 22px 26px rgba(190,30,60,.3))}
+.world.over{z-index:2}
+.pivot{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.slab{position:absolute;transform-style:preserve-3d;font-size:16px}
+
+/* Bagian kartu 3D yang sudah di-scope ke #slab */
+#slab .edge{position:absolute;inset:0;border-radius:1.5em;background:linear-gradient(160deg,#ffe0e5,#ff8ea0 60%,#b30f28);transform:translateZ(calc((var(--i) - 4) * var(--t) / 8))}
+#slab .edge:nth-child(-n+2){background:#a60d24}
+#slab .face{position:absolute;inset:0;border-radius:1.5em;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:1.6em;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+#slab .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.4) 28%,rgba(255,110,140,0) 46%,rgba(255,50,90,.28) 72%,rgba(255,255,255,.35) 100%);background-size:280% 100%;background-position:calc(var(--sheen,50) * 1%) 0;opacity:.8}
+#slab .front{background:linear-gradient(160deg,#fff6f7 0%,#ffd3da 32%,#ff7d92 66%,#c8102e 100%);transform:translateZ(calc(var(--t)/2 + .5px))}
+#slab .back{background:linear-gradient(160deg,#fff6f7 0%,#ffd3da 32%,#ff7d92 66%,#c8102e 100%);transform:rotateY(180deg) translateZ(calc(var(--t)/2 + .5px))}
+
+#slab .head{display:flex;gap:1em;align-items:center}
+#slab .photo{width:5.2em;height:5.2em;border-radius:1.1em;overflow:hidden;flex:none;background:linear-gradient(135deg,#ff8fa3,#e0314a);display:grid;place-items:center;font-size:1.6em;font-weight:600;color:#fff;box-shadow:0 .5em .9em -.4em rgba(150,25,50,.5)}
+#slab .photo img{width:100%;height:100%;object-fit:cover;display:block}
+#slab .tag{font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#slab .name{font-size:1.9em;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:.15em 0}
+#slab .role{font-size:.95em;color:var(--accent);font-weight:500}
+#slab .lead{margin:1.2em 0 0;font-size:1em;line-height:1.5;color:#3b3b4a}
+#slab .chips{display:flex;flex-wrap:wrap;gap:.45em;margin-top:1em}
+#slab .chips span{font-size:.78em;padding:.35em .8em;border-radius:99em;background:rgba(255,255,255,.85);box-shadow:0 .3em .5em -.3em rgba(150,25,50,.4)}
+#slab .spacer{flex:1}
+#slab .foot{font-size:.72em;color:#fff;text-shadow:0 1px 2px rgba(90,0,15,.45);display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.45);padding-top:.8em}
+#slab .back h2{margin:0 0 .5em;font-size:1.6em;font-weight:600;letter-spacing:-.02em}
+#slab .back p{margin:0 0 .9em;font-size:.95em;line-height:1.55;color:#34344a}
+#slab .facts{margin:auto 0 0;padding:0;list-style:none}
+#slab .facts li{display:flex;justify-content:space-between;gap:1em;padding:.55em .8em;margin-top:.45em;border-radius:.7em;background:rgba(255,255,255,.75);font-size:.85em;box-shadow:0 .35em .6em -.4em rgba(150,25,50,.4)}
+#slab .facts b{font-weight:500;color:var(--mute)}
+
+.ui{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px;pointer-events:none;font-size:12px;color:var(--mute)}
+.ui>*{pointer-events:auto}
+.ui label{cursor:pointer;text-decoration:underline}
+#msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;text-align:center;font-size:13px;color:var(--mute);max-width:280px;display:none}
+model-viewer::part(default-progress-bar) {
+  display: none;
+}
+
+/* ===== RESPONSIF HP ===== */
+@media (max-width: 768px) {
+  .scene {
+    width: 50vw;
+    height: 40dvh;
+  }
+  .ui {
+    font-size: 11px;
+    padding: 0 12px;
+  }
+} /* ini 3D css */

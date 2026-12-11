@@ -1,0 +1,240 @@
+/* css/certificate-modal.css — popup sertifikat + demo hover (tema merah)
+   Load SETELAH certificate.css. */
+
+/* ---------- Tombol "Lihat sertifikat" ---------- */
+.cs-cta { cursor: pointer; transition: transform .2s ease; }
+.cs-cta:hover { text-decoration: underline; transform: translateX(3px); }
+
+/* ---------- Demo hover otomatis (meniru :hover pada kartu) ----------
+   Kalau kamu mengubah efek hover di certificate.css, samakan juga di sini. */
+.cs-card.cs-demo {
+  transform: translateY(-10px);
+  border-color: #c8102e;
+  box-shadow:
+    0 0 0 2px rgba(167, 139, 250, 0.45),
+    0 0 26px 6px rgba(217, 180, 255, 0.35),
+    0 18px 32px -10px rgba(20, 18, 43, 0.2);
+  z-index: 20;
+}
+.cs-card.cs-demo .cs-body {
+  background: linear-gradient(135deg, rgba(212, 240, 255, 0.65), rgba(230, 220, 255, 0.65) 50%, rgba(255, 224, 240, 0.65));
+}
+.cs-card.cs-demo .cs-chip {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(
+    calc(-50% + (var(--cs-x) * var(--cs-scale, 1))),
+    calc(-50% + (var(--cs-y) * var(--cs-scale, 1)))
+  ) scale(var(--cs-s, 1));
+  transition:
+    transform .6s var(--cs-spring),
+    opacity .25s ease-out,
+    filter .3s ease-out;
+  transition-delay: calc(var(--cs-i) * 60ms);
+  animation: cs-bob 3.2s ease-in-out calc(.7s + var(--cs-i) * 120ms) infinite;
+}
+
+/* ---------- Popup sertifikat ---------- */
+html.cs-modal-open { overflow: hidden; }
+
+.cs-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 3vh 3vw;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1e1d2b;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .28s ease, visibility 0s linear .28s;
+}
+.cs-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.cs-modal *, .cs-modal *::before, .cs-modal *::after { box-sizing: border-box; }
+
+.cs-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(40, 0, 10, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cs-modal-panel {
+  position: relative;
+  width: min(1100px, 100%);
+  max-height: 94vh;
+  max-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid #ff7d92;
+  border-radius: 22px;
+  box-shadow: 0 30px 80px -20px rgba(120, 0, 20, 0.6);
+  overflow: hidden;
+  transform: translateY(26px) scale(.96);
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.cs-modal.is-open .cs-modal-panel { transform: none; }
+
+.cs-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #d7141f;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(215, 20, 31, 0.45);
+  transition: transform .2s ease, filter .2s ease;
+}
+.cs-modal-close:hover { transform: rotate(90deg) scale(1.06); filter: brightness(1.08); }
+.cs-modal-close:focus-visible,
+.cs-modal-scroll:focus-visible { outline: 3px solid #ffb3bf; outline-offset: 2px; }
+
+.cs-modal-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* area sertifikat: gambar utuh, apa pun bentuknya (lebar / tinggi / persegi) */
+.cs-modal-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: min(46vh, 420px);
+  padding: 52px 28px 28px;
+  background: var(--cs-g, linear-gradient(135deg, #ffe0e5, #ff8ea0));
+}
+.cs-modal-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+}
+.cs-modal-img {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  max-height: min(72vh, 860px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px -12px rgba(60, 0, 15, 0.55);
+  opacity: 0;
+  transform: scale(.98);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.cs-modal-stage.is-loaded .cs-modal-img { opacity: 1; transform: none; }
+.cs-modal-stage.is-error .cs-modal-img { display: none; }
+
+.cs-modal-spinner {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.55);
+  border-top-color: #d7141f;
+  animation: cs-spin .8s linear infinite;
+}
+.cs-modal-stage.is-loaded .cs-modal-spinner,
+.cs-modal-stage.is-error .cs-modal-spinner { display: none; }
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+
+.cs-modal-missing {
+  display: none;
+  position: relative;
+  padding: 20px;
+  text-align: center;
+  font-weight: 700;
+  color: #7f0912;
+}
+.cs-modal-stage.is-error .cs-modal-missing { display: block; }
+
+/* info di bawah sertifikat: logo -> deskripsi -> item */
+.cs-modal-info { padding: 26px 30px 34px; }
+.cs-modal-head { display: flex; gap: 16px; align-items: center; }
+.cs-modal-logo {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2.5px solid #ff7d92;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(200, 16, 46, 0.18);
+}
+.cs-modal-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+.cs-modal-uni { font-weight: 700; font-size: 13.5px; color: #c8102e; }
+.cs-modal-title {
+  margin: 2px 0 0;
+  font-size: clamp(18px, 2.4vw, 26px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+.cs-modal-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.cs-modal-meta span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff1f3;
+  font-size: 12px;
+  font-weight: 700;
+  color: #c8102e;
+}
+.cs-modal-desc { margin: 20px 0 0; font-size: 15px; line-height: 1.7; color: #4b4b57; }
+.cs-modal-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.cs-modal-chip {
+  padding: 6px 14px;
+  border: 1.5px solid var(--cs-c, #c8102e);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--cs-c, #c8102e);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .1);
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 640px) {
+  .cs-card.cs-demo {
+    transform: translateY(-6px);
+    box-shadow:
+      0 0 0 1.5px rgba(167, 139, 250, 0.45),
+      0 0 16px 4px rgba(217, 180, 255, 0.35),
+      0 12px 20px -6px rgba(20, 18, 43, 0.22);
+  }
+  .cs-modal { padding: 8px; }
+  .cs-modal-panel { border-radius: 16px; max-height: 96vh; max-height: 96dvh; }
+  .cs-modal-close { top: 10px; right: 10px; width: 40px; height: 40px; }
+  .cs-modal-stage { min-height: 34vh; padding: 48px 14px 16px; }
+  .cs-modal-img { max-height: 62vh; }
+  .cs-modal-info { padding: 18px 16px 26px; }
+  .cs-modal-logo { width: 52px; height: 52px; border-radius: 11px; }
+  .cs-modal-desc { font-size: 14px; margin-top: 16px; }
+  .cs-modal-chip { font-size: 12px; padding: 5px 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-modal, .cs-modal-panel, .cs-modal-img { transition-duration: .01ms; }
+  .cs-modal-spinner { animation-duration: 2s; }
+}

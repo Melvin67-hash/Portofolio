@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Portofolio</title>
+
+  <!-- Google Fonts (Digabung agar lebih cepat dimuat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/loading01.css"> <!--loading atau loading01-->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/3D.css">
+  <link rel="stylesheet" href="css/jemuran.css">
+  <link rel="stylesheet" href="css/scrol.css">
+  <link rel="stylesheet" href="css/certificate.css">
+  <link rel="stylesheet" href="css/certificate-modal.css"> <!--new-->
+  <link rel="stylesheet" href="css/animasi.css">
+  <link rel="stylesheet" href="css/scrol2.css">
+  <link rel="stylesheet" href="css/doodle.css">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/bhs.css">
+  <link rel="stylesheet" href="css/card.css">
+  <link rel="stylesheet" href="css/whatido.css">
+
+  <!-- Model Viewer 3D -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="pre" role="status" aria-live="polite">
+        <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i>
+        <i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i>
+        <div class="pre-spider" aria-hidden="true"><img src="img/spider.png" alt=""></div>
+        <p>loading my portofolio.</p>
+        <p style="font-size : 16px">the website is still in the development stage.</p>
+    </div> 
+
+  <!-- Navbar -->
+  <div class="nav-wrapper">
+    <nav class="navbar" id="navbar" aria-label="Navigasi Portofolio">
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#certShowcaseSection">Certificate</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <section class="horizon-hero" id="home"> <!--css=animasi css-->
+  <!-- Canvas efek garis cahaya naik -->
+  <canvas class="horizon-canvas" id="horizonCanvas" aria-hidden="true"></canvas>
+
+  <!-- FITUR KARTU 3D SWIPE DI TENGAH-TENGAH -->
+  <div class="cswap" aria-label="Kartu proyek">
+    <button class="cs-reset" type="button" aria-label="Autoplay" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg>
+    </button>
+
+    <div class="cswap-stage">
+      <article class="cs-card">
+        <div class="cs-head"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>Nasa Arset</div>
+        <div class="cs-art">
+          <!-- GANTI FOTO 1 DI SINI -->
+          <img src="certificate/Nasa.png" alt="Nasa Certificate">
+        </div>
+      </article>
+
+      <article class="cs-card">
+        <div class="cs-head"><svg viewBox="0 0 24 24"><path d="M17 18a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 6 18z"/></svg>Tohoku University</div>
+        <div class="cs-art">
+          <!-- GANTI FOTO 2 DI SINI -->
+          <img src="certificate/tohoku.png" alt="Coral glow">
+        </div>
+      </article>
+
+      <article class="cs-card">
+        <div class="cs-head"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>HP Life</div>
+        <div class="cs-art">
+          <!-- GANTI FOTO 3 DI SINI -->
+          <img src="certificate/hp.png" alt="Crimson">
+        </div>
+      </article>
+
+      <article class="cs-card">
+        <div class="cs-head"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/></svg>Google</div>
+        <div class="cs-art">
+          <!-- GANTI FOTO 4 DI SINI -->
+          <img src="certificate/google.png" alt="Blush">
+        </div>
+      </article>
+
+      <article class="cs-card">
+        <div class="cs-head"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hacktiv8 x IBM</div>
+        <div class="cs-art">
+          <!-- GANTI FOTO 5 DI SINI -->
+          <img src="certificate/hacktiub-x-ibm.png" alt="Ivory">
+        </div>
+      </article>
+
+      <article class="cs-card">
+        <div class="cs-head"><svg viewBox="0 0 24 24"><path d="M12 2c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z"/></svg>Sungkyunkwan University</div>
+        <div class="cs-art">
+          <!-- GANTI FOTO 6 DI SINI -->
+          <img src="certificate/sungkyunkwan.png" alt="Ember">
+        </div>
+      </article>
+    </div>
+
+    <div class="cs-hint">Seret kartu ke arah mana saja</div>
+  </div>
+
+  <!-- Konten Utama di Kiri Bawah -->
+  <div class="horizon-content">
+    <h1 class="horizon-title">My Portofolio</h1>
+    <p class="horizon-desc">
+      Portofolio using to know my background,<br>
+      thank you to visit my portofolio.
+    </p>
+    <div class="horizon-actions">
+      <a href="#chat-section" class="horizon-btn-primary">
+        Contact Me?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      <a href="#projects" class="horizon-btn-secondary">Or Want to collab?</a>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+  <!-- About & 3D Character Section -->
+  <div class="about" id="about">
+    
+    <!-- 3D Viewer -->
+    <div class="about-3D">
+        
+      <div class="stage" id="stage">
+        <div class="scene" id="scene">
+          <div class="world" id="world">
+            <div class="pivot" id="pivot">
+              <div class="slab" id="slab"></div>
+            </div>
+          </div>
+
+          <model-viewer
+            id="mv"
+            src="img/melvinSpd.glb"
+            loading="eager"
+            reveal="auto"
+            alt="3D character"
+            camera-controls
+            disable-zoom
+            disable-pan
+            interaction-prompt="none"
+            camera-orbit="0deg 90deg auto"
+            min-camera-orbit="-Infinity 90deg auto"
+            max-camera-orbit="Infinity 90deg auto"
+            field-of-view="30deg"
+            min-field-of-view="30deg"
+            max-field-of-view="30deg"
+            environment-image="neutral"
+            shadow-intensity="0.8"
+            exposure="1.05">
+          </model-viewer>
+
+          <div id="msg">Model <b>melvinSpd.glb</b> tidak ditemukan di folder yang sama dengan file ini. Pilih file .glb di bawah.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Content -->
+    <section class="hero-container" id="heroContainer"> <!--css=main.css-->
+      <!-- Toggle Switch (HIRE TALENT / GET HIRED) -->
+      <div class="toggle-wrapper">
+        <button type="button" class="toggle-btn active" data-tab="hire">TALENT</button>
+        <button type="button" class="toggle-btn" data-tab="about">About Me</button>
+      </div>
+
+      <!-- Viewport & Track untuk Animasi Swipe Kiri / Kanan -->
+      <div class="hero-slider-viewport">
+        <div class="hero-slider-track" id="heroSliderTrack">
+          
+          <!-- PANEL 1: HIRE TALENT -->
+          <div class="hero-slide">
+            <h1 class="hero-title">
+              Melvin Maulana Azmi<br>
+              study in <span class="highlight">Telkom University</span>
+            </h1>
+
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="check-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                UI/UX Design-Intermediated
+              </li>
+              <li class="feature-item">
+                <span class="check-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                FullStack Developer
+              </li>
+              <li class="feature-item">
+                <span class="check-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                AI Agentic
+              </li>
+            </ul>
+
+            <a href="#projects" class="cta-button">
+              <svg class="sparkle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                <path d="M20 3v4"/>
+                <path d="M22 5h-4"/>
+              </svg>
+              Start Our Project?
+            </a>
+          </div>
+
+          <!-- PANEL 2: GET HIRED (ABOUT ME) -->
+          <div class="hero-slide">
+            <h2 class="hero-title">
+              About <span class="highlight">Me</span>
+            </h2>
+
+            <p class="about-me-desc">
+              Halo! Saya <strong>Melvin Maulana Azmi</strong>, mahasiswa <strong>Telkom University</strong> prodi <strong>Sistem Informasi Kota Cerdas</strong> yang berfokus pada pengembangan aplikasi web <em>Full-Stack</em>, perancangan antarmuka <em>UI/UX</em>, serta eksplorasi teknologi <em>AI Agentic</em>. Saya senang membangun solusi digital yang fungsional, responsif, dan berdampak nyata.
+            </p>
+
+            <a href="#chat-section" class="cta-button">
+              <svg class="sparkle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Let's Connect
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Team / Projects Section (Jemuran) -->
+  <section class="jemuran-section" id="projects">
+    <div class="jemuran-header">
+      <h2 class="jemuran-title">Meet the people <span>behind the collab.</span></h2>
+      <div class="side">Different minds, shared curiosity. A small team making thoughtful things together.<b>2 people or more, one team</b></div>
+    </div>
+
+    <div class="rig" aria-label="Team">
+      <svg class="string" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 6 Q500 22 1000 6" fill="none" stroke="#bdbdcb" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="row" id="row"></div>
+    </div>
+
+    <div class="hint">
+      <span>The people make the work or collab.</span>
+      <span>Hover a card to flip it. Tap on touch screens.</span>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- RED GALLERY MARQUEE -->
+<div class="redGallery-wrapper" id="redGallery-marquee">
+
+  <div class="redGallery-track">
+
+    <!-- CARD 1 -->
+    <div class="redGallery-card">
+      <div class="redGallery-imgBox">
+        <img src="img/11.jpeg" alt="Pegunungan">
+      </div>
+
+      <div class="redGallery-overlay">
+        <div class="redGallery-overlayInner">
+          <div class="redGallery-content">
+            <h3 class="redGallery-title">PKKMB Prodi</h3>
+            <p class="redGallery-desc">
+              Hari terakhir PKKMB prodi ( Evosis Vardana ) pemilihan ketua angkatan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="redGallery-card">
+      <div class="redGallery-imgBox">
+        <img src="img/22.jpeg" alt="Sungai">
+      </div>
+
+      <div class="redGallery-overlay">
+        <div class="redGallery-overlayInner">
+          <div class="redGallery-content">
+            <h3 class="redGallery-title">Kunjungan Server Telkom</h3>
+            <p class="redGallery-desc">
+              Mengunjungi server yang ada di Telkom University guna lebih memahami bagaimana sever bekerja.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="redGallery-card">
+      <div class="redGallery-imgBox">
+        <img src="img/33.jpeg" alt="Salju">
+      </div>
+
+      <div class="redGallery-overlay">
+        <div class="redGallery-overlayInner">
+          <div class="redGallery-content">
+            <h3 class="redGallery-title">PKKMB Prodi</h3>
+            <p class="redGallery-desc">
+              Mempelajari bagaimana sidang berlangsung.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="redGallery-card">
+      <div class="redGallery-imgBox">
+        <img src="img/44.jpeg" alt="Hutan">
+      </div>
+
+      <div class="redGallery-overlay">
+        <div class="redGallery-overlayInner">
+          <div class="redGallery-content">
+            <h3 class="redGallery-title">PKKMB Universitas</h3>
+            <p class="redGallery-desc">
+              Mengenal lebih dalam terhadap Universitas Telkom Bandung.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="gm-wrapper" id="galeriMarquee">
+  <div class="gm-track">
+    
+    <!-- Item 1 -->
+    <div class="gm-card">
+      <div class="gm-img-box">
+        <img src="img/tik.png" alt="Pegunungan">
+      </div>
+      <div class="gm-details">
+        <div class="gm-details-inner">
+          <div class="gm-content">
+            <h3 class="gm-title">Rawnoise World</h3>
+            <p class="gm-desc">Web untuk showcse atau jual beli produk lokal yang menjual brand seperti baju dll.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="gm-card">
+      <div class="gm-img-box">
+        <img src="img/scrath.png" alt="Sungai">
+      </div>
+      <div class="gm-details">
+        <div class="gm-details-inner">
+          <div class="gm-content">
+            <h3 class="gm-title">Project Harvard 0</h3>
+            <p class="gm-desc">Project membuat game dari scrath dari harvarad bagian sesi 0 untuk latihan awal ( introduction to computer ).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="gm-card">
+      <div class="gm-img-box">
+        <img src="img/dap.png" alt="Salju">
+      </div>
+      <div class="gm-details">
+        <div class="gm-details-inner">
+          <div class="gm-content">
+            <h3 class="gm-title">Web Pencatatan Tugas</h3>
+            <p class="gm-desc">Tugas membuat web untuk pencatatan tugas dari mata kuliah desain antar pengguna.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 4 -->
+    <div class="gm-card">
+      <div class="gm-img-box">
+        <img src="img/ibm.png" alt="Hutan">
+      </div>
+      <div class="gm-details">
+        <div class="gm-details-inner">
+          <div class="gm-content">
+            <h3 class="gm-title">Langflow</h3>
+            <p class="gm-desc">Project Langflow dari kursus Hacktiv8 yang berkolaborasi dengan IBM Skills Build, disini saya membuat otomasi pengecekkan CV guna membantu HRD.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 5 -->
+    <div class="gm-card">
+      <div class="gm-img-box">
+        <img src="img/its.png" alt="Hutan">
+      </div>
+      <div class="gm-details">
+        <div class="gm-details-inner">
+          <div class="gm-content">
+            <h3 class="gm-title">TechXPerience2026_HandsOn</h3>
+            <p class="gm-desc">Kursus dari ITS untuk menggerakan modul robot menggunakan rumus fisika.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<section class="timeline-scroll-wrapper" id="timelineWrapper">
+  <div class="timeline-sticky-viewport">
+    <div class="timeline-track" id="timelineTrack">
+      
+      <!-- 1. BENANG JARING MEMANJANG -->
+      <div class="web-line"></div>
+
+      <!-- PANEL 1: INTRO -->
+      <div class="panel panel-intro">
+        <img src="tes_img/tangan.png" alt="Spider Hand" class="static-hand">
+        
+        <div class="intro-text anim-on-view">
+          <p class="subtitle">Let's find out</p>
+          <h1 class="main-title">WHAT <span>I AM</span><br>DOING RIGHT NOW?</h1>
+        </div>
+      </div>
+
+      <!-- PANEL 2: TIMELINE AKTIVITAS -->
+      <div class="panel panel-items">
+        
+        <!-- Item 1 -->
+        <div class="timeline-item pos-bottom" style="left: 2%;">
+          <img src="tes_img/logo-fisc.png" alt="FISC x Google" class="item-logo scroll-pop">
+          <p class="item-desc scroll-pop">becoming part of the FISC x Google volunteer team</p>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item pos-top" style="left: 19%;">
+          <img src="tes_img/logo-gdgoc.png" alt="GDGoC Tel-U" class="item-logo scroll-pop">
+          <p class="item-desc scroll-pop">member of GDGoC Telkom University Bandung</p>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item pos-bottom layout-row" style="left: 32%;">
+          <img src="tes_img/logo-harvard.png" alt="Harvard CS50" class="item-logo scroll-pop">
+          <p class="item-desc scroll-pop">Currently taking the CS50 Python course and working on the CS50x final project (Introduction to Computer Science) at Harvard University.</p>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="timeline-item pos-top layout-row" style="left: 56%;">
+          <img src="tes_img/firemap.png" alt="Fire Mapping" class="item-logo scroll-pop">
+          <p class="item-desc scroll-pop">Currently developing a fire risk mapping application as part of a three-member team.</p>
+        </div>
+
+        <!-- Penutup & Logo Telkom -->
+        <div class="timeline-end">
+          <div class="stay-tuned scroll-pop">
+            STAY <span>TUNED</span><br>FOR THE RESULTS!
+          </div>
+          <img src="tes_img/telkom.png" alt="Telkom University" class="static-telkom">
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!--Sertifikat-->
+
+<section class="cs-section" id="certShowcaseSection">
+  <h2 class="cs-heading"><span>Certificate</span> & Achievment</h2>
+  <p class="cs-sub">Pencapaian sertifikasi kursus dan achievment yang telah terselesaikan</p>
+
+  <!-- Area Banner Utama (Course Certificate & Achievement) + Filter Kategori -->
+  <div class="cs-filter-area" id="csFilterArea">
+    <div class="cs-main-switcher" role="tablist" aria-label="Pilih tipe sertifikat">
+      <button type="button" class="cs-banner cs-banner-active" data-mode="courses" role="tab" aria-selected="true">
+        course certificate
+      </button>
+      <button type="button" class="cs-banner" data-mode="achievements" role="tab" aria-selected="false">
+        achievement
+      </button>
+    </div>
+    <div class="cs-filter-tabs" id="csFilterTabs"></div>
+  </div>
+
+  <!-- Grid Kartu Sertifikat -->
+  <div class="cs-grid" id="csGrid"></div>
+
+  <!-- Tombol Show More Kartu -->
+  <div class="cs-show-more-wrap" id="csShowMoreWrap">
+    <button type="button" class="cs-show-more-btn" id="csShowMoreBtn">Show More</button>
+  </div>
+</section>
+
+
+
+
+
+
+
+<section class="tech-beam-section" id="skills"> <!--css=bhs.css-->
+  <div class="beam-stage" id="beamStage">
+    <!-- Layer SVG otomatis untuk garis dasar & aliran cahaya merah -->
+    <svg class="beam-svg" id="beamSvg" aria-hidden="true">
+      <defs>
+        <linearGradient id="redBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="0" />
+          <stop offset="50%" stop-color="#dc2626" stop-opacity="1" />
+          <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0.9" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- KOTAK PUSAT (Bisa diganti gambar/ikon utama milikmu) -->
+    <div class="beam-center-node" id="beamCenter">
+      <img src="img/center-logo.png" alt="Tech Stack" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <!-- Ikon cadangan jika gambar belum diisi -->
+      <svg style="display:none" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         KOTAK-KOTAK BAHASA PEMROGRAMAN (BEBAS TAMBAH / KURANGI)
+         Atur posisi pakai data-x (persen kiri-kanan: 10 - 90)
+         dan data-y (persen atas-bawah: 10 - 90)
+         ========================================================= -->
+
+    <!-- Atas Tengah -->
+    <div class="beam-node" data-x="50" data-y="16" title="HTML5">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+    </div>
+
+    <!-- Kiri Atas -->
+    <div class="beam-node" data-x="25" data-y="27" title="CSS3">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+    </div>
+
+    <!-- Kiri Tengah -->
+    <div class="beam-node" data-x="16" data-y="52" title="JavaScript">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+    </div>
+
+    <!-- Kiri Bawah -->
+    <div class="beam-node" data-x="25" data-y="77" title="Python">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+    </div>
+
+    <!-- Kanan Atas -->
+    <div class="beam-node" data-x="75" data-y="27" title="React">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+    </div>
+
+    <!-- Kanan Tengah -->
+    <div class="beam-node" data-x="84" data-y="52" title="PHP">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP">
+    </div>
+
+    <!-- Kanan Bawah -->
+    <div class="beam-node" data-x="75" data-y="77" title="Laravel">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel">
+    </div>
+
+    <!-- Bawah Tengah (SQL / MySQL) -->
+    <div class="beam-node" data-x="50" data-y="84" title="SQL / MySQL">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
+    </div>
+
+    <!-- CONTOH JIKA INGIN MENAMBAH KOTAK BARU: tinggal copy-paste 3 baris ini
+    <div class="beam-node" data-x="50" data-y="86" title="MySQL">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+    </div>
+    -->
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<section class="connect-section" id="chat-section" data-target-email="mlnaazmii67@gmail.com"> <!--css=hub.css-->
+  <div class="connect-container">
+    <div class="connect-header">
+      <h2 class="connect-title">Direct Chat & Guestbook</h2>
+      <p class="connect-subtitle">Kirim pesan langsung ke Gmail saya atau tinggalkan komentar untuk website dan saya pribadi.</p>
+    </div>
+
+    <div class="connect-grid">
+      <!-- GRID KIRI: Kirim Pesan Langsung ke Gmail -->
+      <div class="connect-card">
+        <div class="card-badge">Direct Message</div>
+        <h3 class="card-title">Kirim Pesan Langsung</h3>
+        <p class="card-desc">Pesan akan langsung diteruskan ke kotak masuk Gmail saya.</p>
+
+        <form id="directChatForm" class="connect-form" novalidate>
+          <!-- Honeypot Anti-Spam (Tersembunyi) -->
+          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off">
+
+          <div class="form-group">
+            <label for="chatName">Nama Kamu</label>
+            <input type="text" id="chatName" name="name" placeholder="Masukkan nama lengkap" maxlength="60" required>
+          </div>
+
+          <div class="form-group">
+            <label for="chatEmail">Gmail / Email Kamu</label>
+            <input type="email" id="chatEmail" name="email" placeholder="nama@gmail.com" maxlength="80" required>
+          </div>
+
+          <div class="form-group">
+            <label for="chatMessage">Pesan</label>
+            <textarea id="chatMessage" name="message" rows="4" placeholder="Tulis pesan yang ingin kamu sampaikan..." maxlength="1000" required></textarea>
+          </div>
+
+          <!-- Verifikasi Manusia (Anti-Spam) -->
+          <div class="form-group captcha-group">
+            <label for="chatCaptcha" id="chatCaptchaLabel">Verifikasi: Berapa 3 + 4?</label>
+            <input type="number" id="chatCaptcha" placeholder="Jawaban" required>
+          </div>
+
+          <button type="submit" class="connect-btn primary-btn" id="chatSubmitBtn">
+            Kirim ke Gmail
+          </button>
+          <p class="form-status" id="chatStatus" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- GRID KANAN: Komentar untuk Web / Pribadi (Terkirim ke Gmail + Tampil di Board) -->
+      <div class="connect-card">
+        <div class="card-badge secondary-badge">Feedback & Notes</div>
+        <h3 class="card-title">Tinggalkan Komentar</h3>
+        <p class="card-desc">Berikan masukan untuk tampilan web atau pesan pribadi—otomatis terkirim ke Gmail saya.</p>
+
+        <form id="commentForm" class="connect-form" novalidate>
+          <!-- Honeypot Anti-Spam (Tersembunyi) -->
+          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off">
+
+          <div class="form-row-inline">
+            <div class="form-group">
+              <label for="commentName">Nama / Inisial</label>
+              <input type="text" id="commentName" name="name" placeholder="Contoh: Raka" maxlength="50" required>
+            </div>
+
+            <div class="form-group">
+              <label for="commentTarget">Kategori Komentar</label>
+              <select id="commentTarget" name="category">
+                <option value="Untuk Website">Untuk Website</option>
+                <option value="Untuk Pribadi">Untuk Saya Pribadi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="commentBody">Komentar Kamu</label>
+            <textarea id="commentBody" name="comment" rows="3" placeholder="Tulis kesan, saran untuk web, atau sapaan..." maxlength="500" required></textarea>
+          </div>
+
+          <!-- Verifikasi Manusia (Anti-Spam) -->
+          <div class="form-group captcha-group">
+            <label for="commentCaptcha" id="commentCaptchaLabel">Verifikasi: Berapa 5 + 2?</label>
+            <input type="number" id="commentCaptcha" placeholder="Jawaban" required>
+          </div>
+
+          <button type="submit" class="connect-btn dark-btn" id="commentSubmitBtn">
+            Kirim Komentar
+          </button>
+          <p class="form-status" id="commentStatus" aria-live="polite"></p>
+        </form>
+
+        <!-- Daftar Komentar Terbaru -->
+        <div class="comment-feed-wrap">
+          <h4 class="feed-heading">Komentar Terbaru</h4>
+          <div class="comment-feed" id="commentFeed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="site-footer" id="contact">
+  <div class="footer-container">
+    
+    <!-- Kolom 1: Slot Canvas Animasi Doodle -->
+    <div class="footer-col footer-brand-col">
+      <div class="footer-doodle-wrap">
+        <canvas id="doodleDrawingCanvas" data-src="img/portrait.png" aria-label="Animasi ilustrasi profil"></canvas>
+      </div>
+      <p class="footer-brand-caption">
+        Melvin Maulana Azmi<br>Portofolio
+      </p>
+    </div>
+
+    <!-- Kolom 2: Address -->
+    <div class="footer-col">
+      <h3 class="footer-heading">Address</h3>
+      <p class="footer-text">
+        Fakultas Ilmu Terapan,<br>
+        Jl. Telekomunikasi Terusan Buah Batu,<br>
+        Bandung - 40257, Indonesia<br>
+        Gmail: <a href="mailto:mlnaazmii67@gmail.com">mlnaazmii67@gmail.com</a>
+      </p>
+      <p class="footer-text footer-wa">
+        WA (Me): 082142781239<br>
+        Or<br>
+        Dm my instagram account : mlnaazmiii
+      </p>
+    </div>
+
+    <!-- Kolom 3: Related Links -->
+    <div class="footer-col">
+      <h3 class="footer-heading">What i can do?</h3>
+      <ul class="footer-links">
+        <li><a href="#">UI/UX Design</a></li>
+        <li><a href="#">FrontEnd</a></li>
+        <li><a href="#">BackEnd</a></li>
+        <li><a href="#">Ai Agentic</a></li>
+        <li><a href="#">Jaringan Komputer</a></li>
+      </ul>
+    </div>
+
+    <!-- Kolom 4: Social Media & App Badges -->
+    <div class="footer-col">
+      <h3 class="footer-heading">Social Media</h3>
+      <div class="footer-socials">
+        <a href="#" aria-label="Facebook">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/mlnaazmiii?jplx=MW9zc3o2bXZucG84OA==" target="_blank" aria-label="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/melvin-maulana-azmi-a11902440" target="_blank" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@mlnaazmiii?_r=1&_d=f3h25g2452l46k&sec_uid=MS4wLjABAAAAwhbcV3YMKKbD-8PKaBDbvS6aS6toN6_BwlPMb-A4at7ybEuMuSjWl8aaHeejgK-U&share_author_id=7642583537527211029&sharer_language=id&source=h5_t&u_code=f3h27ck2d1fbda&timestamp=1795619472&user_id=7642583537527211029&sec_user_id=MS4wLjABAAAAwhbcV3YMKKbD-8PKaBDbvS6aS6toN6_BwlPMb-A4at7ybEuMuSjWl8aaHeejgK-U&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7705773358499776257&share_link_id=9458d8b7-f983-40d1-8c2a-0a6c0f76deaf&share_app_id=1180&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb7360&social_share_type=5&enable_checksum=1" target="_blank" aria-label="TikTok">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
+      </div>
+
+      <div class="footer-store-badges">
+        <div class="horizon-actions">
+      <a href="#chat-section" class="horizon-btn-primary">
+        Contact Me?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      <a href="#projects" class="horizon-btn-secondary">Or Want to collab?</a>
+    </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Garis Pembatas Bawah -->
+  <div class="footer-bottom">
+    <hr class="footer-divider">
+  </div>
+</footer>
+
+
+
+
+
+
+  <!-- Scripts -->
+  <script src="js/whatido.js"></script>
+  <script src="js/certificate-modal.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/bhs.js"></script>
+  <script src="js/hub.js"></script>
+  <script src="js/doodle.js"></script>
+  <script src="js/scrol2.js"></script>
+  <script src="js/animasi.js"></script>
+  <script src="js/loading01.js"></script> <!--loading atau loading01-->
+  <script src="js/certificate.js"></script>
+  <script src="js/scrol.js"></script>
+  <script src="js/jemuran.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/3D.js"></script>
+</body>
+</html>

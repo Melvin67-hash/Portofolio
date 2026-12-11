@@ -1,0 +1,567 @@
+/* ---------- Isolasi Section Sertifikat & Kursus (Anti-Tabrakan) ---------- */
+  .cs-section {
+    --cs-teal: #c8102e;
+    --cs-teal-soft: #ff7d92;
+    --cs-ink: #1e1d2b;
+    --cs-muted: #6b6b76;
+    --cs-pastel-bg: linear-gradient(160deg, #fff6f7 0%, #ffd3da 32%, #ff7d92 66%, #c8102e 100%);
+    --cs-pastel-bg-hover: linear-gradient(135deg, #c8102e 0%, #ff7d92 38%, #ffd3da 74%, #fff6f7 100%);
+    --cs-pastel-text: linear-gradient(135deg, #ffd3da 0%, #ff7d92 50%, #c8102e 100%);
+    --cs-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+    font-family: "Open Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--cs-ink);
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    overflow-x: clip;
+  }
+
+  .cs-section,
+  .cs-section *,
+  .cs-section *::before,
+  .cs-section *::after {
+    box-sizing: border-box;
+  }
+
+  /* Judul Utama ("Sertifikat & Kursus") */
+  .cs-heading {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+    color: var(--cs-ink);
+  }
+  .cs-heading span {
+    background: var(--cs-pastel-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .cs-sub {
+    color: var(--cs-muted);
+    margin: 8px 0 32px;
+    max-width: 640px;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+
+  /* ---------- Switcher Dua Banner Utama (Course Certificate & Achievement) ---------- */
+  .cs-filter-area {
+    padding: 0 56px;
+    margin-bottom: 36px;
+  }
+
+  .cs-main-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .cs-banner {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 22px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    background-color: #d7141f;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 52%27 width=%27200%27 height=%2752%27%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%236e0a14%27 stroke-opacity=%27.75%27 stroke-width=%272.3%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%27.95%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"),
+      linear-gradient(135deg, #ee2a33 0%, #c8101a 55%, #9c0b16 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: right top, center;
+    background-size: auto 100%, 100% 100%;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: lowercase;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(70, 0, 10, 0.6);
+    box-shadow: 0 6px 16px rgba(215, 20, 31, 0.25);
+    opacity: 0.62;
+    transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+
+  .cs-banner:hover {
+    opacity: 0.9;
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(215, 20, 31, 0.36);
+  }
+
+  .cs-banner.cs-banner-active {
+    opacity: 1;
+    border-color: #7f0912;
+    box-shadow:
+      0 0 0 3px rgba(215, 20, 31, 0.25),
+      0 10px 22px rgba(215, 20, 31, 0.38);
+  }
+
+  /* ---------- Tab Filter Kategori ---------- */
+  .cs-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px 24px;
+  }
+  .cs-filter-btn {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 10px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    background-image: var(--cs-pastel-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0.72;
+    transition: transform .25s var(--cs-spring), opacity .2s ease, background-color .25s ease;
+  }
+  .cs-filter-btn:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    background-image: linear-gradient(135deg, #2b88d9 0%, #785ce0 50%, #d44ca3 100%);
+  }
+  .cs-filter-btn.cs-active {
+    opacity: 1;
+  }
+  .cs-filter-btn::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--cs-pastel-text);
+    transform: translateX(-50%);
+    transition: width .3s var(--cs-spring);
+  }
+  .cs-filter-btn:hover::after {
+    width: 60%;
+  }
+  .cs-filter-btn.cs-active::after {
+    width: 100%;
+  }
+
+  /* Tombol Show More khusus daftar kategori */
+  .cs-filter-more-btn {
+    margin-top: 10px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 12px;
+    background-color: #d7141f;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 52%27 width=%27200%27 height=%2752%27%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%236e0a14%27 stroke-opacity=%27.75%27 stroke-width=%272.3%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%27.95%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"),
+      linear-gradient(135deg, #ee2a33 0%, #c8101a 55%, #9c0b16 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: right top, center;
+    background-size: auto 100%, 100% 100%;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    text-shadow: 0 1px 2px rgba(70, 0, 10, 0.6);
+    box-shadow: 0 6px 16px rgba(215, 20, 31, 0.32);
+    transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cs-filter-more-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(215, 20, 31, 0.4);
+  }
+
+  /* ---------- Grid 4 Kolom (Desktop & Tablet) ---------- */
+  .cs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    padding: 0 56px;
+  }
+
+  /* ---------- Tampilan Empty State ("Not Found") untuk Achievement ---------- */
+  .cs-grid.cs-grid-empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cs-empty-state {
+    width: 100%;
+    max-width: 460px;
+    padding: 44px 24px;
+    text-align: center;
+    background: #fff8f9;
+    border: 2px dashed #ff7d92;
+    border-radius: 18px;
+  }
+
+  .cs-empty-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 14px;
+    border-radius: 16px; /* Ganti jadi 16px kalau mau kotak sudut melengkung, atau 50% kalau mau bulat */
+    overflow: hidden;
+    border: 2.5px solid #ff7d92;
+    box-shadow: 0 6px 16px rgba(200, 16, 46, 0.18);
+  }
+
+  .cs-empty-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar gambar proporsional & tidak gepeng */
+    display: block;
+  }
+
+  .cs-empty-title {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #c8102e;
+  }
+
+  .cs-empty-desc {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--cs-muted);
+  }
+
+  /* ---------- Kartu Sertifikat ---------- */
+  .cs-card {
+    position: relative;
+    background: #fff;
+    border: 2px solid #ff7d92;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform .35s var(--cs-spring), box-shadow .35s ease, border-color .25s ease;
+    will-change: transform;
+  }
+  .cs-card:hover,
+  .cs-card:focus-visible {
+    transform: translateY(-10px);
+    border-color: #c8102e;
+    box-shadow:
+      0 0 0 2px rgba(167, 139, 250, 0.45),
+      0 0 26px 6px rgba(217, 180, 255, 0.35),
+      0 18px 32px -10px rgba(20, 18, 43, 0.2);
+    z-index: 20;
+    outline: none;
+  }
+  .cs-card:hover .cs-body,
+  .cs-card:focus-visible .cs-body {
+    background: linear-gradient(135deg, rgba(212, 240, 255, 0.65), rgba(230, 220, 255, 0.65) 50%, rgba(255, 224, 240, 0.65));
+  }
+
+  .cs-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+    overflow: hidden;
+    background: var(--cs-g);
+  }
+  .cs-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cs-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, .18), transparent 55%);
+    pointer-events: none;
+  }
+  .cs-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(30, 27, 54, .82);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .cs-body {
+    position: relative;
+    padding: 32px 16px 16px;
+    border-radius: 0 0 14px 14px;
+    transition: background .3s;
+  }
+  .cs-logo {
+    position: absolute;
+    left: 16px;
+    top: -26px;
+    z-index: 3;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 2.5px solid #fff;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
+  }
+  .cs-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cs-uni {
+    margin: -22px 0 10px 62px;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--cs-teal);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cs-title {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -.2px;
+    color: var(--cs-ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 41px;
+  }
+  .cs-desc {
+    margin: 8px 0 0;
+    color: var(--cs-muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .cs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--cs-teal);
+  }
+  .cs-cta {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--cs-teal);
+  }
+
+  /* ---------- Tombol Show More Kartu ---------- */
+  .cs-show-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 38px;
+  }
+  .cs-show-more-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 12px;
+    background-color: #d7141f;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 52%27 width=%27200%27 height=%2752%27%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%236e0a14%27 stroke-opacity=%27.75%27 stroke-width=%272.3%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%27.95%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"),
+      linear-gradient(135deg, #ee2a33 0%, #c8101a 55%, #9c0b16 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: right top, center;
+    background-size: auto 100%, 100% 100%;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    text-shadow: 0 1px 2px rgba(70, 0, 10, 0.6);
+    box-shadow: 0 6px 16px rgba(215, 20, 31, 0.32);
+    transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cs-show-more-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(215, 20, 31, 0.4);
+  }
+  .cs-show-more-btn:active {
+    transform: translateY(0);
+  }
+
+  /* ---------- Chip Skill Melayang ---------- */
+  .cs-chips {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .cs-chip {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    max-width: 165px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: #fff;
+    border: 1.5px solid var(--cs-c);
+    color: var(--cs-c);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.15);
+    filter: blur(2px);
+    transition:
+      transform .28s ease-in,
+      opacity .2s ease-in,
+      filter .2s ease-in;
+    transition-delay: calc(var(--cs-i) * 18ms);
+  }
+  .cs-card:hover .cs-chip,
+  .cs-card:focus-visible .cs-chip {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(
+      calc(-50% + (var(--cs-x) * var(--cs-scale, 1))),
+      calc(-50% + (var(--cs-y) * var(--cs-scale, 1)))
+    ) scale(var(--cs-s, 1));
+    transition:
+      transform .6s var(--cs-spring),
+      opacity .25s ease-out,
+      filter .3s ease-out;
+    transition-delay: calc(var(--cs-i) * 60ms);
+    animation: cs-bob 3.2s ease-in-out calc(.7s + var(--cs-i) * 120ms) infinite;
+  }
+  @keyframes cs-bob {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -4px; }
+  }
+  .cs-c-teal   { --cs-c: #FF1493; }
+  .cs-c-pink   { --cs-c: #FF0000; }
+  .cs-c-purple { --cs-c: #FF4500; }
+  .cs-c-gold   { --cs-c: #DC143C; background: #faf5ff; border-color: #DC143C; }
+  .cs-c-ghost  { --cs-c: #4a4a58; background: rgba(255, 255, 255, .85); border-color: rgba(0, 0, 0, .12); backdrop-filter: blur(3px); }
+
+  /* ---------- Responsif Tablet (4 Kolom Diperkecil) ---------- */
+  @media (max-width: 1024px) {
+    .cs-section { padding: 36px 14px 64px; }
+    .cs-filter-area { padding: 0 16px; margin-bottom: 26px; }
+    .cs-grid { gap: 14px; padding: 0 16px; }
+    .cs-card { border-radius: 13px; }
+    .cs-thumb { border-radius: 11px 11px 0 0; }
+    .cs-badge { font-size: 9px; padding: 3px 7px; right: 6px; bottom: 6px; }
+    .cs-body { padding: 24px 10px 12px; border-radius: 0 0 11px 11px; }
+    .cs-logo { width: 38px; height: 38px; top: -19px; left: 10px; border-radius: 9px; border-width: 2px; }
+    .cs-uni { margin: -17px 0 6px 44px; font-size: 10.5px; }
+    .cs-title { font-size: 12.5px; min-height: 33px; }
+    .cs-desc { font-size: 10.5px; margin-top: 6px; }
+    .cs-meta { font-size: 9.5px; gap: 6px; margin-top: 7px; }
+    .cs-cta { font-size: 10px; margin-top: 7px; }
+    .cs-chip { font-size: 9.5px; padding: 3px 8px; max-width: 120px; }
+  }
+
+  /* ---------- Responsif Mobile / HP (1 Baris 3 Card Proporsional) ---------- */
+  @media (max-width: 640px) {
+    .cs-section { padding: 24px 10px 56px; }
+    .cs-heading { font-size: 24px; padding: 0 4px; }
+    .cs-sub { font-size: 13px; margin: 6px 0 20px; padding: 0 4px; }
+    .cs-filter-area { padding: 0 4px; margin-bottom: 20px; }
+    .cs-main-switcher { gap: 8px; margin-bottom: 14px; }
+    .cs-banner { padding: 10px 10px; border-radius: 12px; font-size: 13px; }
+    .cs-filter-tabs { gap: 6px 12px; }
+    .cs-filter-btn { font-size: 11.5px; padding: 4px 2px 7px; }
+    .cs-filter-btn::after { height: 2.5px; }
+    .cs-filter-more-btn { font-size: 10.5px; padding: 3px 10px; }
+
+    .cs-empty-state { padding: 32px 16px; }
+    .cs-empty-title { font-size: 17px; }
+    .cs-empty-desc { font-size: 12px; }
+
+    .cs-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .cs-card {
+      border-width: 1.5px;
+      border-radius: 11px;
+    }
+    .cs-card:hover,
+    .cs-card:focus-visible {
+      transform: translateY(-6px);
+      box-shadow:
+        0 0 0 1.5px rgba(167, 139, 250, 0.45),
+        0 0 16px 4px rgba(217, 180, 255, 0.35),
+        0 12px 20px -6px rgba(20, 18, 43, 0.22);
+    }
+
+    .cs-thumb { border-radius: 9.5px 9.5px 0 0; }
+    .cs-badge { font-size: 7px; padding: 2px 5px; right: 4px; bottom: 4px; gap: 2px; }
+
+    .cs-body { padding: 18px 7px 9px; border-radius: 0 0 9.5px 9.5px; }
+    .cs-logo { width: 28px; height: 28px; top: -14px; left: 7px; border-radius: 7px; border-width: 1.5px; }
+    .cs-uni { margin: -13px 0 5px 31px; font-size: 8.5px; }
+    .cs-title { font-size: 10px; line-height: 1.25; min-height: 25px; }
+    .cs-desc { margin-top: 4px; font-size: 8.5px; line-height: 1.38; -webkit-line-clamp: 2; }
+    .cs-meta { margin-top: 6px; gap: 4px; font-size: 7.5px; }
+    .cs-cta { margin-top: 6px; font-size: 8.5px; }
+
+    .cs-chip { font-size: 8.5px; padding: 2.5px 7px; border-width: 1px; max-width: 105px; }
+
+    .cs-show-more-wrap { margin-top: 26px; }
+    .cs-show-more-btn { padding: 9px 22px; font-size: 12.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-card,
+    .cs-chip {
+      transition-duration: .01ms !important;
+      animation: none !important;
+    }
+  }

@@ -1,0 +1,249 @@
+:root {
+  --scroll-p: 0%;
+  --scroll-blur: 14px;
+  --streak-opacity: 0;
+
+  /* Warna menu aktif: gradasi pastel lavender → mint → hijau muda (dari gambar referensi) */
+  --active-gradient: linear-gradient(135deg, #ffd3da 0%, #ff7d92 50%, #c8102e 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: white;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   FLOATING PILL NAVBAR (TEMA PUTIH)
+========================================= */
+.nav-wrapper {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1000;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.navbar {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(var(--scroll-blur)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--scroll-blur)) saturate(170%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 10px 30px -8px rgba(15, 23, 42, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 14px 34px -6px rgba(15, 23, 42, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* Efek coretan blur saat scroll — dibuat lebih pekat & lebar agar terlihat di latar putih */
+.navbar::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: var(--scroll-p);
+  width: 170px;
+  height: 220%;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 180, 190, 0.65) 30%,
+    rgba(220, 20, 60, 0.75) 50%,
+    rgba(255, 99, 132, 0.65) 70%,
+    transparent 100%
+  );
+
+  transform: translateX(-50%) rotate(22deg);
+  filter: blur(7px);
+  opacity: var(--streak-opacity);
+  pointer-events: none;
+  transition: opacity 0.35s ease, left 0.15s ease-out;
+}
+
+/* Cahaya lembut yang mengikuti posisi scroll */
+.navbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: radial-gradient(
+    190px circle at var(--scroll-p) 50%,
+    rgba(220, 20, 60, 0.30),
+    rgba(255, 99, 132, 0.18),
+    transparent 70%
+  );
+
+  opacity: var(--streak-opacity);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+/* Container link menu */
+.nav-links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar a {
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+  color: rgba(30, 41, 59, 0.75);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  transition: color 0.25s ease, background 0.25s ease;
+  white-space: nowrap;
+}
+
+/* Hover: abu sangat lembut */
+.navbar a:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+/* Aktif (menu yang diklik): gradasi pastel seperti gambar referensi */
+.navbar a.active,
+.navbar a.active:hover {
+  color: white;
+  background: var(--active-gradient);
+  font-weight: 600;
+  box-shadow:
+    0 2px 10px rgba(124, 108, 180, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+/* =========================================
+   TOMBOL HAMBURGER (sembunyi di desktop)
+========================================= */
+.hamburger {
+  display: none;
+  position: relative;
+  z-index: 2;
+  background: rgba(15, 23, 42, 0.06);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background 0.25s ease;
+}
+
+.hamburger:hover {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.hamburger span {
+  display: block;
+  width: 15px;
+  height: 1.8px;
+  background-color: #111827;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(5.8px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-5.8px) rotate(-45deg);
+}
+
+/* =========================================
+   RESPONSIF MOBILE
+========================================= */
+@media (max-width: 600px) {
+  .navbar {
+    overflow: visible;
+    padding: 6px 10px;
+  }
+
+  .navbar::before {
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    transform: translateX(-50%);
+    filter: blur(4px);
+  }
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px) scale(0.96);
+    flex-direction: column;
+    min-width: 190px;
+    padding: 8px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .nav-links.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 9px 16px;
+  }
+}

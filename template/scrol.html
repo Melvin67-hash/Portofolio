@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Visual — Infinite Horizontal Marquee</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Konfigurasi dasar tipografi dan kehalusan rendering */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Viewport Marquee:
+       Menggunakan overflow-x: clip agar kartu yang membesar (scale 1.06) dan
+       memanjang ke bawah tidak pernah terpotong pada sisi atas maupun bawah. */
+    .marquee-viewport {
+      overflow-x: clip;
+      overflow-y: visible;
+      position: relative;
+      width: 100%;
+    }
+
+    /* Efek fade halus di sisi paling kiri dan kanan viewport agar transisi keluar-masuk terasa sinematik */
+    .marquee-edge-fade::before,
+    .marquee-edge-fade::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(24px, 5vw, 84px);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .marquee-edge-fade::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg-fade, #F8F8F6) 0%, transparent 100%);
+    }
+
+    .marquee-edge-fade::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg-fade, #F8F8F6) 0%, transparent 100%);
+    }
+
+    /* Track utama yang digerakkan oleh GPU (translate3d) */
+    .marquee-track {
+      display: flex;
+      align-items: flex-start; /* Penting: agar hanya kartu yang diklik yang memanjang ke bawah */
+      width: max-content;
+      will-change: transform;
+    }
+
+    /* Desain Kartu Foto & Transisi Pembesaran */
+    .photo-card {
+      transform-origin: center top;
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+      will-change: transform;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Efek hover ringan saat kartu belum aktif */
+    .photo-card:not(.is-expanded):hover {
+      transform: translateY(-4px);
+    }
+
+    /* State Aktif saat Kartu Diklik:
+       Membesar ke skala 1.06 dengan bayangan elegan dan z-index tertinggi */
+    .photo-card.is-expanded {
+      transform: scale(1.06);
+      z-index: 40;
+      box-shadow:
+        0 30px 60px -12px rgba(15, 23, 42, 0.26),
+        0 18px 36px -18px rgba(15, 23, 42, 0.22);
+    }
+
+    .dark .photo-card.is-expanded {
+      box-shadow:
+        0 32px 64px -12px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Animasi memanjang ke bawah menggunakan CSS Grid Row Transition (0fr -> 1fr)
+       sehingga tinggi panel teks beranimasi dengan sangat mulus tanpa patah */
+    .card-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-card.is-expanded .card-drawer {
+      grid-template-rows: 1fr;
+    }
+
+    .card-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Animasi isi teks di dalam panel yang memanjang */
+    .card-drawer-content {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition:
+        opacity 0.32s ease 0.08s,
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+    }
+
+    .photo-card.is-expanded .card-drawer-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Zoom halus pada gambar saat kartu di-hover atau dibuka */
+    .card-image {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-card:hover .card-image,
+    .photo-card.is-expanded .card-image {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#F8F8F6] text-slate-900 dark:bg-[#0E1015] dark:text-slate-100 transition-colors duration-300 flex flex-col justify-between" style="--bg-fade: #F8F8F6;">
+
+  <!-- Bagian Header & Kontrol Kecepatan -->
+  <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-4">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <!-- Judul & Panduan Singkat -->
+      <div class="space-y-2.5 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="status-text" class="text-slate-700 dark:text-slate-200">Berjalan • Kecepatan Normal</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Galeri Visual Nusantara
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          Arahkan kursor ke area galeri untuk menjeda gerakan. Klik salah satu kartu foto untuk memperbesar dan membaca cerita di balik setiap bidikan.
+        </p>
+      </div>
+
+      <!-- Bilah Kontrol Kecepatan & Mode Tema -->
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Segmented Control Kecepatan Marquee -->
+        <div class="inline-flex items-center p-1.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 shadow-sm" role="group" aria-label="Pengaturan kecepatan galeri">
+          <span class="text-xs font-medium text-slate-400 dark:text-slate-400 px-2.5 hidden sm:inline">Kecepatan:</span>
+          <button
+            type="button"
+            data-speed="slow"
+            class="speed-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+          >
+            Lambat
+          </button>
+          <button
+            type="button"
+            data-speed="normal"
+            class="speed-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm"
+          >
+            Normal
+          </button>
+          <button
+            type="button"
+            data-speed="fast"
+            class="speed-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+          >
+            Cepat
+          </button>
+        </div>
+
+        <!-- Tombol Ganti Tema Terang / Gelap -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Ubah tema tampilan"
+          class="p-3 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-sm"
+          title="Ubah Tema Terang/Gelap"
+        >
+          <!-- Ikon Matahari (tampil di dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Ikon Bulan (tampil di light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Area Utama Infinite Horizontal Marquee -->
+  <!-- Padding vertikal (pt-8 pb-56) memberikan ruang lega agar kartu yang membesar (scale 1.06)
+       dan memanjang ke bawah tidak terpotong di bagian atas maupun bawah -->
+  <main class="flex-1 flex items-center w-full my-auto">
+    <section
+      id="marquee-section"
+      aria-label="Galeri Foto Berjalan"
+      class="marquee-viewport marquee-edge-fade pt-8 pb-56 sm:pt-10 sm:pb-60 cursor-grab active:cursor-grabbing"
+    >
+      <div id="marquee-track" class="marquee-track">
+        <!-- Kartu-kartu foto akan dirender secara dinamis oleh JavaScript (3 salinan set untuk loop tanpa putus) -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Petunjuk Interaksi -->
+  <footer class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 pt-2">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-800/80 pt-4">
+      <p>Tips: Klik area luar kartu atau tekan tombol <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-[11px]">ESC</kbd> untuk menutup detail kartu.</p>
+      <p>6 Koleksi Fotografi Terkurasi • Infinite Seamless Marquee</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Data 6 Kartu Foto Estetik dengan Foto Berkualitas Tinggi (Unsplash)
+     * dan Teks Penjelasan Lengkap dalam Bahasa Indonesia.
+     */
+    const GALLERY_ITEMS = [
+      {
+        id: 'bromo-mist',
+        title: 'Kabut Pagi di Kaldera Bromo',
+        category: 'Lanskap & Alam',
+        location: 'Jawa Timur, Indonesia',
+        meta: '05:42 WIB • f/8.0',
+        image: 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=85',
+        description:
+          'Lapisan kabut tipis perlahan menyelimuti lautan pasir Tengger saat cahaya fajar pertama menyentuh punggung gunung berapi. Momen transisi singkat ini menciptakan kontras dramatis antara dinginnya lembah dan hangatnya langit pagi.',
+      },
+      {
+        id: 'brutalist-light',
+        title: 'Geometri Beton & Cahaya Senja',
+        category: 'Arsitektur Modern',
+        location: 'Bandung, Jawa Barat',
+        meta: '17:15 WIB • 24mm',
+        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85',
+        description:
+          'Permainan garis bayangan tegas pada fasad ruang minimalis ketika matahari sore memantulkan rona keemasan. Struktur ruang dirancang untuk merayakan cahaya alami sebagai elemen estetika utama sepanjang hari.',
+      },
+      {
+        id: 'artisan-coffee',
+        title: 'Ritme Seduh Kopi Manual',
+        category: 'Kuliner & Budaya',
+        location: 'Yogyakarta, DIY',
+        meta: '09:20 WIB • 50mm f/1.8',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',
+        description:
+          'Ketelitian dalam setiap tuangan air panas di atas bubuk kopi single-origin pegunungan Nusantara. Proses penyeduhan perlahan ini menghadirkan aroma floral yang lembut sekaligus ruang jeda di tengah rutinitas kota.',
+      },
+      {
+        id: 'rainforest-rays',
+        title: 'Berkas Cahaya Hutan Tropis',
+        category: 'Eksplorasi Alam',
+        location: 'Kalimantan Tengah',
+        meta: '08:10 WIB • 35mm',
+        image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85',
+        description:
+          'Sinar matahari pagi menembus rapatnya kanopi pepohonan purba yang diselimuti embun, menciptakan pilar-pilar cahaya alami di atas jalur setapak yang lembap dan penuh kehidupan ekosistem hutan hujan.',
+      },
+      {
+        id: 'neon-rain',
+        title: 'Refleksi Kota Selepas Hujan',
+        category: 'Fotografi Jalanan',
+        location: 'Jakarta Selatan',
+        meta: '21:05 WIB • f/2.0',
+        image: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85',
+        description:
+          'Kilau lampu papan reklame dan kendaraan memantul tajam di permukaan aspal basah setelah hujan malam reda. Suasana urban berubah menjadi kanvas warna-warni yang tenang namun tetap berdenyut dinamis.',
+      },
+      {
+        id: 'turquoise-bay',
+        title: 'Keheningan Teluk Batu Kapur',
+        category: 'Bahari & Pesisir',
+        location: 'Raja Ampat, Papua Barat',
+        meta: '11:30 WIB • Polarizer',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85',
+        description:
+          'Perairan jernih bergradasi biru pirus memeluk gugusan tebing karst alami di bawah langit tropis yang cerah. Kejernihan air memungkinkan terumbu karang di dasar teluk terlihat langsung dari permukaan.',
+      },
+    ];
+
+    // Pengaturan kecepatan (dalam piksel per detik)
+    const SPEED_CONFIG = {
+      slow: { velocity: 36, label: 'Lambat' },
+      normal: { velocity: 78, label: 'Normal' },
+      fast: { velocity: 155, label: 'Cepat' },
+    };
+
+    // State aplikasi
+    const state = {
+      speedKey: 'normal',
+      targetVelocity: SPEED_CONFIG.normal.velocity,
+      currentVelocity: SPEED_CONFIG.normal.velocity,
+      positionX: 0,
+      singleSetWidth: 0,
+      isHovered: false,
+      activeCardInstanceId: null, // Menyimpan instanceId unik kartu yang sedang terbuka
+      lastTimestamp: null,
+    };
+
+    // Referensi elemen DOM
+    const marqueeSection = document.getElementById('marquee-section');
+    const marqueeTrack = document.getElementById('marquee-track');
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+    const speedButtons = document.querySelectorAll('.speed-btn');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    /**
+     * Membuat markup HTML satu kartu foto.
+     * Setiap salinan diberikan `instanceId` unik agar hanya 1 kartu spesifik yang diklik yang terbuka.
+     */
+    function createCardHTML(item, copyIndex) {
+      const instanceId = `${item.id}-copy-${copyIndex}`;
+      const fallbackUrl = `https://placehold.co/800x600/1e293b/f8fafc?text=${encodeURIComponent(item.title)}`;
+
+      return `
+        <article
+          data-instance-id="${instanceId}"
+          data-item-id="${item.id}"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          class="photo-card group relative flex-shrink-0 w-[275px] sm:w-[320px] lg:w-[345px] mr-5 sm:mr-7 rounded-3xl bg-white dark:bg-[#171A23] border border-slate-200/85 dark:border-slate-800 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)] dark:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.45)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 dark:focus-visible:ring-white"
+        >
+          <!-- Bingkai Gambar Utama -->
+          <div class="relative w-full aspect-[4/3] overflow-hidden rounded-t-3xl bg-slate-200 dark:bg-slate-800">
+            <img
+              src="${item.image}"
+              alt="${item.title}"
+              loading="eager"
+              draggable="false"
+              onerror="this.onerror=null;this.src='${fallbackUrl}';"
+              class="card-image w-full h-full object-cover"
+            />
+            <!-- Overlay gradasi tipis di bagian bawah foto untuk keterbacaan badge -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 pointer-events-none"></div>
+
+            <!-- Badge Kategori -->
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-white/90 dark:bg-slate-900/85 text-slate-800 dark:text-slate-100 backdrop-blur-md shadow-sm">
+              ${item.category}
+            </span>
+
+            <!-- Indikator Status Buka/Tutup di Pojok Kanan Atas -->
+            <span class="card-toggle-icon absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white backdrop-blur-md flex items-center justify-center transition-transform duration-300">
+              <svg class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </span>
+
+            <!-- Lokasi singkat di atas foto -->
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white/95 text-xs font-medium">
+              <span class="inline-flex items-center gap-1.5 truncate">
+                <svg class="w-3.5 h-3.5 text-amber-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                </svg>
+                <span class="truncate">${item.location}</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Header Ringkas Kartu (Selalu Terlihat) -->
+          <div class="px-5 py-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
+                ${item.title}
+              </h2>
+              <p class="card-hint text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Klik untuk melihat detail foto
+              </p>
+            </div>
+            <span class="card-chevron flex-shrink-0 w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-transform duration-300">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Panel Penjelasan yang Memanjang Halus ke Bawah Saat Diklik -->
+          <div class="card-drawer">
+            <div class="card-drawer-inner">
+              <div class="card-drawer-content px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800/90">
+                <div class="flex items-center justify-between text-[11px] font-medium text-slate-400 dark:text-slate-400 mb-2 pt-2">
+                  <span>${item.category}</span>
+                  <span>${item.meta}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ${item.description}
+                </p>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    ● Kartu Aktif
+                  </span>
+                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 hover:underline">
+                    Tutup detail ↑
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * Merender 3 set kartu identik ke dalam track marquee.
+     * Penggunaan 3 salinan menjamin layar ultra-lebar (2K/4K) selalu terisi penuh
+     * dan perpindahan loop kembali ke 0 tidak pernah terlihat oleh mata.
+     */
+    function renderMarqueeCards() {
+      const copies = [0, 1, 2];
+      const html = copies
+        .map((copyIdx) =>
+          GALLERY_ITEMS.map((item) => createCardHTML(item, copyIdx)).join('')
+        )
+        .join('');
+      marqueeTrack.innerHTML = html;
+      measureSingleSetWidth();
+    }
+
+    /**
+     * Menghitung lebar tepat 1 set (6 kartu + margin kanan)
+     * agar titik reset loop presisi hingga sub-piksel.
+     */
+    function measureSingleSetWidth() {
+      const cards = marqueeTrack.querySelectorAll('.photo-card');
+      if (cards.length < GALLERY_ITEMS.length) return;
+
+      let totalWidth = 0;
+      for (let i = 0; i < GALLERY_ITEMS.length; i++) {
+        const card = cards[i];
+        const style = window.getComputedStyle(card);
+        const marginRight = parseFloat(style.marginRight) || 0;
+        totalWidth += card.getBoundingClientRect().width + marginRight;
+      }
+      state.singleSetWidth = totalWidth;
+    }
+
+    /**
+     * Memperbarui indikator status di bagian header secara real-time
+     */
+    function updateStatusIndicator() {
+      const speedLabel = SPEED_CONFIG[state.speedKey].label;
+
+      if (state.activeCardInstanceId) {
+        statusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        statusText.textContent = 'Dijeda • Detail Kartu Terbuka';
+      } else if (state.isHovered) {
+        statusDot.className = 'w-2 h-2 rounded-full bg-sky-500';
+        statusText.textContent = 'Dijeda • Kursor di Area Galeri';
+      } else {
+        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        statusText.textContent = `Berjalan • Kecepatan ${speedLabel}`;
+      }
+    }
+
+    /**
+     * Membuka atau menutup kartu foto tertentu
+     */
+    function toggleCard(instanceId) {
+      const allCards = marqueeTrack.querySelectorAll('.photo-card');
+
+      // Jika mengklik kartu yang sudah terbuka, tutup kembali
+      if (state.activeCardInstanceId === instanceId) {
+        state.activeCardInstanceId = null;
+      } else {
+        state.activeCardInstanceId = instanceId;
+      }
+
+      // Perbarui class & atribut aksesibilitas pada seluruh kartu
+      allCards.forEach((card) => {
+        const isTarget = card.dataset.instanceId === state.activeCardInstanceId;
+        card.classList.toggle('is-expanded', isTarget);
+        card.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+
+        // Putar ikon '+' menjadi 'x' dan chevron ke atas saat aktif
+        const toggleIconSvg = card.querySelector('.card-toggle-icon svg');
+        const chevron = card.querySelector('.card-chevron');
+        const hint = card.querySelector('.card-hint');
+
+        if (toggleIconSvg) {
+          toggleIconSvg.style.transform = isTarget ? 'rotate(45deg)' : 'rotate(0deg)';
+        }
+        if (chevron) {
+          chevron.style.transform = isTarget ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+        if (hint) {
+          hint.textContent = isTarget ? 'Sedang menampilkan detail' : 'Klik untuk melihat detail foto';
+        }
+      });
+
+      updateStatusIndicator();
+    }
+
+    /**
+     * Menutup kartu aktif jika ada
+     */
+    function closeActiveCard() {
+      if (!state.activeCardInstanceId) return;
+      toggleCard(state.activeCardInstanceId);
+    }
+
+    /**
+     * Loop animasi utama menggunakan requestAnimationFrame
+     * Memberikan pergerakan ke kiri yang mulus, jeda instan saat hover/aktif,
+     * dan transisi kecepatan tanpa lonjakan posisi.
+     */
+    function animateMarquee(timestamp) {
+      if (!state.lastTimestamp) {
+        state.lastTimestamp = timestamp;
+      }
+
+      const deltaSeconds = Math.min((timestamp - state.lastTimestamp) / 1000, 0.1);
+      state.lastTimestamp = timestamp;
+
+      // Jeda langsung jika kursor berada di area galeri ATAU ada kartu yang sedang dibuka
+      const shouldPause = state.isHovered || state.activeCardInstanceId !== null;
+      const desiredVelocity = shouldPause ? 0 : SPEED_CONFIG[state.speedKey].velocity;
+
+      // Interpolasi kecepatan halus agar saat berhenti/mulai atau ganti kecepatan terasa sangat organik
+      const smoothing = shouldPause ? 0.35 : 0.14;
+      state.currentVelocity += (desiredVelocity - state.currentVelocity) * smoothing;
+
+      if (Math.abs(state.currentVelocity) < 0.05 && shouldPause) {
+        state.currentVelocity = 0;
+      }
+
+      if (state.currentVelocity > 0 && state.singleSetWidth > 0) {
+        state.positionX += state.currentVelocity * deltaSeconds;
+
+        // Reset mulus saat sudah melewati tepat 1 set penuh (6 kartu)
+        if (state.positionX >= state.singleSetWidth) {
+          state.positionX %= state.singleSetWidth;
+        }
+
+        marqueeTrack.style.transform = `translate3d(${-state.positionX}px, 0, 0)`;
+      }
+
+      requestAnimationFrame(animateMarquee);
+    }
+
+    /**
+     * Inisialisasi seluruh Event Listener
+     */
+    function initEvents() {
+      // 1. Pause otomatis saat kursor diarahkan ke area galeri
+      marqueeSection.addEventListener('mouseenter', () => {
+        state.isHovered = true;
+        updateStatusIndicator();
+      });
+
+      marqueeSection.addEventListener('mouseleave', () => {
+        state.isHovered = false;
+        updateStatusIndicator();
+      });
+
+      // 2. Event delegation untuk klik dan keyboard (Enter/Space) pada kartu foto
+      marqueeTrack.addEventListener('click', (e) => {
+        const card = e.target.closest('.photo-card');
+        if (!card) return;
+        e.stopPropagation();
+        toggleCard(card.dataset.instanceId);
+      });
+
+      marqueeTrack.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('.photo-card');
+          if (!card) return;
+          e.preventDefault();
+          toggleCard(card.dataset.instanceId);
+        }
+      });
+
+      // 3. Klik di area luar kartu untuk menutup kartu yang sedang terbuka
+      document.addEventListener('click', (e) => {
+        if (!state.activeCardInstanceId) return;
+        const clickedInsideCard = e.target.closest('.photo-card');
+        if (!clickedInsideCard) {
+          closeActiveCard();
+        }
+      });
+
+      // 4. Tekan tombol Escape untuk menutup kartu aktif
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.activeCardInstanceId) {
+          closeActiveCard();
+        }
+      });
+
+      // 5. Kontrol Kecepatan (Lambat, Normal, Cepat)
+      speedButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedSpeed = btn.dataset.speed;
+          if (!SPEED_CONFIG[selectedSpeed]) return;
+
+          state.speedKey = selectedSpeed;
+          state.targetVelocity = SPEED_CONFIG[selectedSpeed].velocity;
+
+          // Perbarui gaya tombol aktif
+          speedButtons.forEach((b) => {
+            const isSelected = b.dataset.speed === selectedSpeed;
+            if (isSelected) {
+              b.className =
+                'speed-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm';
+            } else {
+              b.className =
+                'speed-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+            }
+          });
+
+          updateStatusIndicator();
+        });
+      });
+
+      // 6. Toggle Mode Terang / Gelap
+      themeToggleBtn.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const isDark = htmlEl.classList.toggle('dark');
+        document.body.style.setProperty('--bg-fade', isDark ? '#0E1015' : '#F8F8F6');
+      });
+
+      // 7. Hitung ulang lebar 1 set kartu saat ukuran layar berubah
+      window.addEventListener('resize', () => {
+        const prevWidth = state.singleSetWidth;
+        measureSingleSetWidth();
+        if (prevWidth > 0 && state.singleSetWidth > 0) {
+          state.positionX = (state.positionX / prevWidth) * state.singleSetWidth;
+        }
+      });
+    }
+
+    // Jalankan aplikasi setelah halaman siap
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMarqueeCards();
+      initEvents();
+      updateStatusIndicator();
+      requestAnimationFrame(animateMarquee);
+    });
+  </script>
+</body>
+</html>

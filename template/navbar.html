@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floating Pill Navbar dengan Efek Coretan Blur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --scroll-p: 0%;
+    --scroll-blur: 14px;
+    --streak-opacity: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #090b10;
+    color: #f4f4f6;
+    min-height: 300vh; /* Hanya untuk simulasi scroll panjang */
+    overflow-x: hidden;
+  }
+
+  /* =========================================
+     FLOATING PILL NAVBAR
+  ========================================= */
+  .nav-wrapper {
+    position: fixed;
+    top: 20px; /* Margin top agar mengambang */
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 1000;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+
+  .navbar {
+    pointer-events: auto;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    
+    /* Bentuk kapsul memanjang (border-radius maksimal) */
+    border-radius: 9999px;
+    
+    /* Warna transparan + efek blur kaca */
+    background: rgba(22, 24, 34, 0.45);
+    backdrop-filter: blur(var(--scroll-blur)) saturate(170%);
+    -webkit-backdrop-filter: blur(var(--scroll-blur)) saturate(170%);
+    
+    /* Garis tepi tipis menyala & bayangan mengambang */
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 
+      0 12px 32px -6px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    
+    overflow: hidden;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Kondisi saat halaman mulai di-scroll */
+  .navbar.scrolled {
+    background: rgba(15, 17, 26, 0.65);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 
+      0 16px 38px -4px rgba(0, 0, 0, 0.75),
+      inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  }
+
+  /* Efek Coretan Blur / Sapuan Cahaya yang bergerak saat di-scroll */
+  .navbar::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: var(--scroll-p);
+    width: 110px;
+    height: 180%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(167, 139, 250, 0.28) 35%,
+      rgba(255, 255, 255, 0.45) 50%,
+      rgba(56, 189, 248, 0.28) 65%,
+      transparent 100%
+    );
+    transform: translateX(-50%) rotate(22deg);
+    filter: blur(10px);
+    opacity: var(--streak-opacity);
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  /* Goresan highlight halus di bagian atas kapsul */
+  .navbar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      140px circle at var(--scroll-p) 0%,
+      rgba(255, 255, 255, 0.22),
+      transparent 70%
+    );
+    opacity: var(--streak-opacity);
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  /* Link Menu di dalam Navbar */
+  .navbar a {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    color: rgba(244, 244, 246, 0.75);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    transition: color 0.25s ease, background 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .navbar a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .navbar a.active {
+    color: #090b10;
+    background: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.25);
+  }
+
+  /* =========================================
+     KONTEN DUMMY UNTUK TES EFEK BLUR & SCROLL
+  ========================================= */
+  .demo-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 140px 24px 80px;
+    text-align: center;
+  }
+
+  .blob {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: -1;
+    opacity: 0.45;
+  }
+  .blob-1 { top: 80px; left: 20%; background: #7c3aed; }
+  .blob-2 { top: 480px; right: 18%; background: #0284c7; }
+  .blob-3 { top: 960px; left: 30%; background: #db2777; }
+
+  .card-dummy {
+    margin-top: 48px;
+    padding: 40px 28px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  @media (max-width: 480px) {
+    .navbar { gap: 2px; padding: 5px 6px; }
+    .navbar a { font-size: 12px; padding: 7px 11px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="nav-wrapper">
+    <nav class="navbar" id="navbar" aria-label="Navigasi Portofolio">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Background warna-warni agar efek blur transparan navbar terlihat jelas -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Konten Dummy Portofolio -->
+  <section id="home" class="demo-section">
+    <h1 style="font-size: 2.5rem; margin-bottom: 12px;">Portofolio Kreatif</h1>
+    <p style="color: #9ca3af;">Scroll halaman ke bawah untuk melihat efek coretan blur bergerak di sepanjang navbar.</p>
+    
+    <div id="about" class="card-dummy">
+      <h2>Tentang Saya</h2>
+      <p style="color: #9ca3af; margin-top: 10px;">Ketika elemen melewati belakang navbar, efek frosted glass dan sapuan blur aktif mengikuti ritme scroll.</p>
+    </div>
+
+    <div id="projects" class="card-dummy" style="margin-top: 180px;">
+      <h2>Proyek Pilihan</h2>
+      <p style="color: #9ca3af; margin-top: 10px;">Desain antarmuka modern dengan detail mikro-interaksi.</p>
+    </div>
+
+    <div id="contact" class="card-dummy" style="margin-top: 180px;">
+      <h2>Hubungi Saya</h2>
+      <p style="color: #9ca3af; margin-top: 10px;">Mari berkolaborasi membangun sesuatu yang berkesan.</p>
+    </div>
+  </section>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const navLinks = navbar.querySelectorAll('a');
+    let scrollTimeout;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      
+      // Hitung persentase posisi scroll (0% - 100%) untuk menggerakkan coretan blur
+      const scrollPercent = maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0;
+      
+      // Tingkatkan intensitas blur saat halaman di-scroll
+      const dynamicBlur = Math.min(24, 14 + (scrollY * 0.03));
+
+      document.documentElement.style.setProperty('--scroll-p', `${scrollPercent}%`);
+      document.documentElement.style.setProperty('--scroll-blur', `${dynamicBlur}px`);
+
+      if (scrollY > 20) {
+        navbar.classList.add('scrolled');
+        // Munculkan coretan cahaya blur saat sedang di-scroll
+        document.documentElement.style.setProperty('--streak-opacity', '1');
+      } else {
+        navbar.classList.remove('scrolled');
+        document.documentElement.style.setProperty('--streak-opacity', '0');
+      }
+
+      // Redupkan sedikit coretan cahaya saat berhenti scroll agar tetap elegan
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        if (window.scrollY > 20) {
+          document.documentElement.style.setProperty('--streak-opacity', '0.45');
+        }
+      }, 250);
+    }, { passive: true });
+
+    // Aktifkan state tombol saat diklik
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

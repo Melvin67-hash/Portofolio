@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Horizon Hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .horizon-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #ffffff;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    /* Efek garis horizon bercahaya di bagian paling bawah */
+    .horizon-hero::after {
+      content: "";
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(192, 38, 211, 0.35) 25%,
+        rgba(162, 28, 175, 0.85) 50%,
+        rgba(192, 38, 211, 0.35) 75%,
+        transparent 100%
+      );
+      box-shadow:
+        0 0 24px 6px rgba(192, 38, 211, 0.28),
+        0 -12px 48px 12px rgba(217, 70, 239, 0.14);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .horizon-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .horizon-content {
+      position: relative;
+      z-index: 3;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 36px 56px;
+    }
+
+    .horizon-title {
+      margin: 0 0 16px 0;
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #111115;
+    }
+
+    .horizon-desc {
+      margin: 0 0 28px 0;
+      font-size: clamp(0.95rem, 1.3vw, 1.125rem);
+      font-weight: 400;
+      line-height: 1.55;
+      color: #6b6b76;
+    }
+
+    .horizon-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .horizon-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background-color: #121216;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(18, 18, 22, 0.18);
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .horizon-btn-primary:hover {
+      background-color: #27272f;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(18, 18, 22, 0.24);
+    }
+
+    .horizon-btn-primary svg {
+      transition: transform 0.2s ease;
+    }
+
+    .horizon-btn-primary:hover svg {
+      transform: translateX(3px);
+    }
+
+    .horizon-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid #e4e4e7;
+      color: #18181b;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .horizon-btn-secondary:hover {
+      background-color: #fafafa;
+      border-color: #d4d4d8;
+      transform: translateY(-2px);
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 640px) {
+      .horizon-content {
+        padding: 0 22px 44px;
+      }
+
+      .horizon-desc br {
+        display: none;
+      }
+
+      .horizon-actions {
+        width: 100%;
+      }
+
+      .horizon-btn-primary,
+      .horizon-btn-secondary {
+        padding: 12px 18px;
+        font-size: 13.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="horizon-hero" id="home">
+    <!-- Canvas untuk efek animasi garis cahaya & partikel naik dari bawah -->
+    <canvas class="horizon-canvas" id="horizonCanvas" aria-hidden="true"></canvas>
+
+    <!-- Konten Utama di Kiri Bawah -->
+    <div class="horizon-content">
+      <h1 class="horizon-title">Rise above the horizon</h1>
+      <p class="horizon-desc">
+        Premium animated components and blocks,<br>
+        crafted to make your next launch feel alive.
+      </p>
+      <div class="horizon-actions">
+        <a href="#projects" class="horizon-btn-primary">
+          Get started
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a href="#certificate" class="horizon-btn-secondary">Browse library</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('horizonCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let beams = [];
+      let sparks = [];
+
+      const colors = [
+        [168, 85, 247],  // Purple
+        [192, 38, 211],  // Fuchsia / Magenta
+        [139, 92, 246],  // Violet
+        [217, 70, 239]   // Pink-Magenta
+      ];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createBeam(initial = false) {
+        const spread = (Math.random() + Math.random()) / 2;
+        const x = spread * width;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const maxLen = height * (0.18 + Math.random() * 0.58);
+        const speed = 1.2 + Math.random() * 2.4;
+
+        return {
+          x,
+          y: initial ? height - Math.random() * height * 0.75 : height + Math.random() * 40,
+          len: maxLen,
+          speed,
+          lineWidth: Math.random() < 0.25 ? 1.5 : 0.9,
+          alpha: 0.25 + Math.random() * 0.65,
+          color,
+          hasHeadGlow: Math.random() < 0.45
+        };
+      }
+
+      function createSpark(initial = false) {
+        const spread = (Math.random() + Math.random()) / 2;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        return {
+          x: spread * width,
+          y: initial ? height - Math.random() * height * 0.85 : height,
+          vy: 0.4 + Math.random() * 1.1,
+          vx: (Math.random() - 0.5) * 0.25,
+          radius: 1.2 + Math.random() * 1.6,
+          alpha: 0.3 + Math.random() * 0.6,
+          color
+        };
+      }
+
+      function init() {
+        resize();
+        const beamCount = Math.max(45, Math.floor(width / 14));
+        const sparkCount = Math.max(25, Math.floor(width / 28));
+
+        beams = Array.from({ length: beamCount }, () => createBeam(true));
+        sparks = Array.from({ length: sparkCount }, () => createSpark(true));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Cahaya horizon lembut di bagian bawah tengah
+        // 1. Cahaya horizon lembut di bagian bawah (tanpa batas potongan kotak)
+        const horizonGlow = ctx.createLinearGradient(0, height * 0.55, 0, height);
+        horizonGlow.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        horizonGlow.addColorStop(0.65, 'rgba(192, 38, 211, 0.04)');
+        horizonGlow.addColorStop(1, 'rgba(192, 38, 211, 0.14)');
+        ctx.fillStyle = horizonGlow;
+        ctx.fillRect(0, 0, width, height);
+
+        // 2. Render garis-garis vertikal yang meluncur naik
+        for (let i = 0; i < beams.length; i++) {
+          const b = beams[i];
+          b.y -= b.speed;
+
+          const heightRatio = Math.max(0, Math.min(1, b.y / (height * 0.85)));
+          const currentAlpha = b.alpha * heightRatio;
+
+          const tailY = Math.min(height, b.y + b.len);
+          if (tailY > b.y && currentAlpha > 0.01) {
+            const [r, g, bl] = b.color;
+            const grad = ctx.createLinearGradient(b.x, b.y, b.x, tailY);
+            grad.addColorStop(0, `rgba(${r}, ${g}, ${bl}, ${currentAlpha})`);
+            grad.addColorStop(0.35, `rgba(${r}, ${g}, ${bl}, ${currentAlpha * 0.45})`);
+            grad.addColorStop(1, `rgba(${r}, ${g}, ${bl}, 0)`);
+
+            ctx.beginPath();
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = b.lineWidth;
+            ctx.moveTo(b.x, b.y);
+            ctx.lineTo(b.x, tailY);
+            ctx.stroke();
+
+            if (b.hasHeadGlow && b.y < height) {
+              const dotGlow = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 6);
+              dotGlow.addColorStop(0, `rgba(${r}, ${g}, ${bl}, ${currentAlpha * 0.9})`);
+              dotGlow.addColorStop(1, `rgba(${r}, ${g}, ${bl}, 0)`);
+              ctx.fillStyle = dotGlow;
+              ctx.beginPath();
+              ctx.arc(b.x, b.y, 6, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          if (b.y + b.len < 0) {
+            beams[i] = createBeam(false);
+          }
+        }
+
+        // 3. Render partikel titik-titik cahaya melayang naik
+        for (let i = 0; i < sparks.length; i++) {
+          const s = sparks[i];
+          s.y -= s.vy;
+          s.x += s.vx;
+
+          const heightRatio = Math.max(0, Math.min(1, s.y / (height * 0.9)));
+          const a = s.alpha * heightRatio;
+
+          if (a > 0.01) {
+            const [r, g, bl] = s.color;
+            const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.radius * 3.5);
+            glow.addColorStop(0, `rgba(${r}, ${g}, ${bl}, ${a})`);
+            glow.addColorStop(1, `rgba(${r}, ${g}, ${bl}, 0)`);
+
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.radius * 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (s.y < -10) {
+            sparks[i] = createSpark(false);
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      init();
+      draw();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Little Sketch Bio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Patrick+Hand&display=swap');
+
+    :root {
+      --ink: #202020;
+      --paper: #fffefa;
+      --soft: #f4f0e8;
+      --accent: #9d2448;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 36px 22px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(#d9d4c9 0.7px, transparent 0.7px) 0 0 / 18px 18px,
+        #f3f0e9;
+      font-family: "Comic Neue", "Comic Sans MS", cursive;
+    }
+
+    .page {
+      width: min(1120px, 100%);
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+      gap: clamp(24px, 5vw, 64px);
+      align-items: center;
+      padding: clamp(22px, 4vw, 54px);
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 9px 10px 0 var(--ink);
+      transform: rotate(-.35deg);
+    }
+
+    .art-panel { min-width: 0; }
+    .eyebrow {
+      margin: 0 0 12px;
+      font: 700 15px "Patrick Hand", cursive;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font: 700 clamp(30px, 4vw, 48px) "Patrick Hand", cursive;
+      line-height: .95;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 553 / 1174;
+      max-height: 680px;
+      overflow: hidden;
+      background: white;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 #d7d0c4;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+    .art-caption {
+      margin: 12px 0 0;
+      font: 16px "Patrick Hand", cursive;
+      color: #555;
+    }
+
+    .bio-panel {
+      position: relative;
+      padding: 12px 4px;
+    }
+    .bio-panel::before {
+      content: "";
+      position: absolute;
+      inset: -12px -14px;
+      border: 2px dashed #aaa18f;
+      border-radius: 48% 52% 44% 56% / 5% 7% 6% 8%;
+      transform: rotate(1.2deg);
+      pointer-events: none;
+    }
+    .bio-panel > * { position: relative; }
+    .bio-title {
+      margin: 0 0 6px;
+      font: 700 clamp(36px, 5vw, 58px) "Patrick Hand", cursive;
+      line-height: 1;
+    }
+    .subtitle {
+      min-height: 30px;
+      margin: 0 0 24px;
+      color: var(--accent);
+      font: 20px "Patrick Hand", cursive;
+    }
+    .bio-list {
+      display: grid;
+      gap: 17px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .bio-item {
+      min-height: 44px;
+      padding: 7px 4px 8px 12px;
+      border-bottom: 2px dashed #bcb5a8;
+      font: 19px/1.35 "Patrick Hand", cursive;
+    }
+    .bio-item strong {
+      display: inline-block;
+      min-width: 105px;
+      color: var(--accent);
+    }
+    .bio-item span { overflow-wrap: anywhere; }
+    .note {
+      margin: 24px 0 0;
+      font: 18px "Patrick Hand", cursive;
+      transform: rotate(-1deg);
+    }
+    .scribble {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 15px;
+      border: 2px solid var(--ink);
+      border-radius: 45% 55% 48% 52%;
+      background: #fff4c9;
+      font: 700 17px "Patrick Hand", cursive;
+      transform: rotate(2deg);
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: -2px;
+      background: var(--accent);
+      animation: blink .7s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    button {
+      border: 2px solid var(--ink);
+      padding: 9px 14px;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+      font: 700 16px "Comic Neue", cursive;
+      cursor: pointer;
+    }
+    button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+    @media (max-width: 760px) {
+      body { padding: 18px 12px; }
+      .page { grid-template-columns: 1fr; gap: 34px; }
+      .canvas-wrap { width: min(100%, 440px); margin: auto; }
+      .bio-panel { padding: 14px 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="art-panel">
+      <p class="eyebrow">✎ a little introduction</p>
+      <h1>Me, in a doodle!</h1>
+      <div class="canvas-wrap">
+        <canvas id="drawingCanvas" aria-label="Animasi gambar yang muncul seperti sedang digambar"></canvas>
+      </div>
+      <p class="art-caption">* dibuat dengan tangan… secara digital :)</p>
+    </section>
+
+    <section class="bio-panel">
+      <h2 class="bio-title">Hello, there!</h2>
+      <p class="subtitle"><span id="typedSubtitle"></span><span class="cursor"></span></p>
+
+      <ul class="bio-list" id="bioList">
+        <li class="bio-item"><strong>Nama</strong><span data-value="Nama Lengkap Kamu"></span></li>
+        <li class="bio-item"><strong>Universitas</strong><span data-value="Nama Universitas"></span></li>
+        <li class="bio-item"><strong>Prodi</strong><span data-value="Nama Program Studi"></span></li>
+        <li class="bio-item"><strong>Fakultas</strong><span data-value="Nama Fakultas"></span></li>
+        <li class="bio-item"><strong>Minat</strong><span data-value="Web Development, Design, dan teknologi"></span></li>
+        <li class="bio-item"><strong>Fun fact</strong><span data-value="Sedang belajar dan suka mencoba hal baru!"></span></li>
+      </ul>
+
+      <p class="note" id="typedNote"></p>
+      <div class="scribble">Nice to meet you! ☆</div>
+
+      <div class="controls">
+        <button id="replayButton" type="button">↻ Ulangi animasi</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Ganti isi data di bawah ini sesuai profilmu.
+    const profile = {
+      subtitle: "student • learner • creative mind",
+      note: "This is my little corner of the internet. Thanks for stopping by!"
+    };
+
+    const canvas = document.getElementById("drawingCanvas");
+    const ctx = canvas.getContext("2d");
+    const image = new Image();
+    image.src = "portrait.png";
+
+    let animationFrame = null;
+    let baseCanvas = document.createElement("canvas");
+    let maskCanvas = document.createElement("canvas");
+    let maskCtx = maskCanvas.getContext("2d");
+    let strokes = [];
+    let strokeIndex = 0;
+    let pointIndex = 0;
+    let lastPoint = null;
+
+    function makeStrokes() {
+      strokes = [];
+      const cols = 18;
+      const rows = 34;
+      const cellW = canvas.width / cols;
+      const cellH = canvas.height / rows;
+
+      // Jalur zig-zag acak yang menyingkap gambar sedikit demi sedikit.
+      for (let row = 0; row < rows; row++) {
+        const direction = row % 2 === 0 ? 1 : -1;
+        const y = (row + 0.5) * cellH;
+        const points = [];
+        for (let col = 0; col <= cols; col++) {
+          const actualCol = direction === 1 ? col : cols - col;
+          points.push({
+            x: actualCol * cellW + (Math.random() - 0.5) * cellW * 0.6,
+            y: y + (Math.random() - 0.5) * cellH * 0.8
+          });
+        }
+        strokes.push(points);
+      }
+    }
+
+    function fitCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      if (image.complete && image.naturalWidth) startAnimation();
+    }
+
+    function drawBlank() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function renderFrame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(baseCanvas, 0, 0);
+      ctx.drawImage(maskCanvas, 0, 0);
+    }
+
+    function revealDot(x, y, radius) {
+      maskCtx.save();
+      maskCtx.globalCompositeOperation = "destination-out";
+      maskCtx.fillStyle = "#000";
+      maskCtx.beginPath();
+      maskCtx.arc(x, y, radius, 0, Math.PI * 2);
+      maskCtx.fill();
+      maskCtx.restore();
+      renderFrame();
+    }
+
+    function animateDrawing() {
+      const brush = Math.max(12, canvas.width * 0.055);
+      let steps = 0;
+
+      while (strokeIndex < strokes.length && steps < 5) {
+        const stroke = strokes[strokeIndex];
+        const point = stroke[pointIndex];
+
+        if (!point) {
+          strokeIndex++;
+          pointIndex = 0;
+          lastPoint = null;
+          continue;
+        }
+
+        if (lastPoint) {
+          const distance = Math.hypot(point.x - lastPoint.x, point.y - lastPoint.y);
+          const count = Math.max(1, Math.ceil(distance / (brush * 0.35)));
+          for (let i = 0; i <= count; i++) {
+            const t = i / count;
+            revealDot(
+              lastPoint.x + (point.x - lastPoint.x) * t,
+              lastPoint.y + (point.y - lastPoint.y) * t,
+              brush * (0.65 + Math.random() * 0.35)
+            );
+          }
+        } else {
+          revealDot(point.x, point.y, brush);
+        }
+
+        lastPoint = point;
+        pointIndex++;
+        steps++;
+      }
+
+      if (strokeIndex < strokes.length) {
+        animationFrame = requestAnimationFrame(animateDrawing);
+      }
+    }
+
+    function startAnimation() {
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+
+      baseCanvas.width = canvas.width;
+      baseCanvas.height = canvas.height;
+      maskCanvas.width = canvas.width;
+      maskCanvas.height = canvas.height;
+
+      const baseCtx = baseCanvas.getContext("2d");
+      baseCtx.fillStyle = "#fff";
+      baseCtx.fillRect(0, 0, baseCanvas.width, baseCanvas.height);
+
+      const scale = Math.min(baseCanvas.width / image.naturalWidth, baseCanvas.height / image.naturalHeight);
+      const w = image.naturalWidth * scale;
+      const h = image.naturalHeight * scale;
+      const x = (baseCanvas.width - w) / 2;
+      const y = (baseCanvas.height - h) / 2;
+      baseCtx.drawImage(image, x, y, w, h);
+
+      // Lapisan putih terpisah akan dihapus perlahan oleh gerakan kuas.
+      maskCtx = maskCanvas.getContext("2d");
+      maskCtx.globalCompositeOperation = "source-over";
+      maskCtx.fillStyle = "#fff";
+      maskCtx.fillRect(0, 0, maskCanvas.width, maskCanvas.height);
+
+      renderFrame();
+      makeStrokes();
+      strokeIndex = 0;
+      pointIndex = 0;
+      lastPoint = null;
+      animateDrawing();
+    }
+
+    function typeText(element, text, speed = 65) {
+      element.textContent = "";
+      let i = 0;
+      function next() {
+        if (i < text.length) {
+          element.textContent += text.charAt(i++);
+          setTimeout(next, speed + Math.random() * 45);
+        }
+      }
+      next();
+    }
+
+    function animateBio() {
+      typeText(document.getElementById("typedSubtitle"), profile.subtitle, 75);
+      setTimeout(() => typeText(document.getElementById("typedNote"), profile.note, 45), 900);
+
+      const items = [...document.querySelectorAll("#bioList span")];
+      items.forEach((item, index) => {
+        item.textContent = "";
+        const value = item.dataset.value;
+        setTimeout(() => typeText(item, value, 38), 1500 + index * 850);
+      });
+    }
+
+    image.onload = () => {
+      startAnimation();
+      animateBio();
+    };
+
+    document.getElementById("replayButton").addEventListener("click", () => {
+      startAnimation();
+      animateBio();
+    });
+
+    window.addEventListener("resize", () => {
+      clearTimeout(window.__resizeTimer);
+      window.__resizeTimer = setTimeout(startAnimation, 180);
+    });
+  </script>
+</body>
+</html>

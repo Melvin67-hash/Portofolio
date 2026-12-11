@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Portfolio Card</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light;--ink:#16161d;--mute:#6f6f80;--accent:#8f7be0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(900px 520px at 12% -8%,#efe9ff,transparent 60%),radial-gradient(800px 520px at 100% 0,#e0f3ff,transparent 60%),#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden}
+.scene{position:absolute;inset:0;margin:auto;width:calc(100% * var(--scale,.8));height:calc(100% * var(--scale,.8))}
+
+/* the character: only horizontal orbit */
+model-viewer{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:transparent;--poster-color:transparent;touch-action:pan-y;outline:none}
+
+/* DOM 3D world that mirrors the model-viewer camera */
+.world{position:absolute;inset:0;z-index:0;pointer-events:none;filter:drop-shadow(0 22px 26px rgba(70,50,140,.3))}
+.world.over{z-index:2}
+.pivot{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.slab{position:absolute;transform-style:preserve-3d;font-size:16px}
+.edge{position:absolute;inset:0;border-radius:1.5em;background:#d4cdec;transform:translateZ(calc((var(--i) - 4) * var(--t) / 8))}
+.edge:nth-child(-n+2){background:#c4bbe4}
+.face{position:absolute;inset:0;border-radius:1.5em;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:1.6em;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,154,213,.3),rgba(255,226,154,.3),rgba(154,255,211,.3),rgba(154,200,255,.3),rgba(210,154,255,.3) 80%);background-size:280% 100%;background-position:calc(var(--sheen,50) * 1%) 0;opacity:.8}
+.front{background:linear-gradient(165deg,#fff,#f0ecfb 60%,#e3f0ff);transform:translateZ(calc(var(--t)/2 + .5px))}
+.back{background:linear-gradient(135deg,#e6dcff,#d9f1ff 45%,#fff0d9 80%,#ffe0f0);transform:rotateY(180deg) translateZ(calc(var(--t)/2 + .5px))}
+
+.head{display:flex;gap:1em;align-items:center}
+.photo{width:5.2em;height:5.2em;border-radius:1.1em;overflow:hidden;flex:none;background:linear-gradient(135deg,#c9b8ff,#9ad0ff);display:grid;place-items:center;font-size:1.6em;font-weight:600;color:#fff;box-shadow:0 .5em .9em -.4em rgba(60,40,120,.5)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.name{font-size:1.9em;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:.15em 0}
+.role{font-size:.95em;color:var(--accent);font-weight:500}
+.lead{margin:1.2em 0 0;font-size:1em;line-height:1.5;color:#3b3b4a}
+.chips{display:flex;flex-wrap:wrap;gap:.45em;margin-top:1em}
+.chips span{font-size:.78em;padding:.35em .8em;border-radius:99em;background:rgba(255,255,255,.85);box-shadow:0 .3em .5em -.3em rgba(60,40,120,.4)}
+.spacer{flex:1}
+.foot{font-size:.72em;color:var(--mute);display:flex;justify-content:space-between;border-top:1px solid rgba(120,110,160,.2);padding-top:.8em}
+.back h2{margin:0 0 .5em;font-size:1.6em;font-weight:600;letter-spacing:-.02em}
+.back p{margin:0 0 .9em;font-size:.95em;line-height:1.55;color:#34344a}
+.facts{margin:auto 0 0;padding:0;list-style:none}
+.facts li{display:flex;justify-content:space-between;gap:1em;padding:.55em .8em;margin-top:.45em;border-radius:.7em;background:rgba(255,255,255,.75);font-size:.85em;box-shadow:0 .35em .6em -.4em rgba(60,40,120,.4)}
+.facts b{font-weight:500;color:var(--mute)}
+
+.ui{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px;pointer-events:none;font-size:12px;color:var(--mute)}
+.ui>*{pointer-events:auto}
+.ui label{cursor:pointer;text-decoration:underline}
+#msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;text-align:center;font-size:13px;color:var(--mute);max-width:280px;display:none}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="scene" id="scene">
+  <div class="world" id="world"><div class="pivot" id="pivot"><div class="slab" id="slab"></div></div></div>
+
+  <model-viewer id="mv" src="melvinSpd.glb" alt="3D character"
+    camera-controls disable-zoom disable-pan interaction-prompt="none"
+    camera-orbit="0deg 90deg auto" min-camera-orbit="-Infinity 90deg auto" max-camera-orbit="Infinity 90deg auto"
+    field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg"
+    environment-image="neutral" shadow-intensity="0.8" exposure="1.05"></model-viewer>
+
+  <div id="msg">Model <b>melvinSpd.glb</b> tidak ditemukan di folder yang sama dengan file ini. Pilih file .glb di bawah.</div>
+
+  </div>
+  <div class="ui"><span>Geser kiri / kanan untuk memutar</span><label>Pilih file .glb<input id="pick" type="file" accept=".glb,.gltf" hidden></label></div>
+</div>
+
+<script>
+/* ===== Edit isi kartu di sini ===== */
+const PROFILE={
+  name:"Melvin", role:"Tulis profesimu di sini", tag:"Portfolio",
+  photo:"photo.jpg",                       // taruh foto di folder yang sama; kalau tidak ada, tampil inisial
+  lead:"Satu atau dua kalimat singkat tentang dirimu dan apa yang kamu kerjakan.",
+  chips:["Skill 1","Skill 2","Skill 3","Skill 4"],
+  foot:["2026","Putar karaktermu ↻"],
+  aboutTitle:"Tentang saya",
+  about:["Tulis deskripsi dirimu di sini: latar belakang, apa yang kamu suka kerjakan, dan apa yang sedang kamu pelajari.","Paragraf kedua untuk pengalaman, proyek, atau tujuanmu."],
+  facts:[["Lokasi","Kota, Negara"],["Email","kamu@example.com"],["Status","Terbuka untuk proyek"]]
+};
+/* UKURAN KARAKTER + KARTU SEKALIGUS: ubah angka ini (1 = penuh, 0.8 = lebih kecil, 0.6 = kecil) */
+const SCALE=0.8;
+
+/* Posisi/ukuran kartu relatif terhadap karakter (sudah disetel sesuai pilihanmu) */
+const S={w:.75,h:1.05,x:-.35,y:.09,z:.23,tilt:0,t:.04};
+/* ================================== */
+
+const $=id=>document.getElementById(id);
+const mv=$("mv"),slab=$("slab"),world=$("world"),pivot=$("pivot"),stage=$("scene");
+stage.style.setProperty("--scale",SCALE);
+slab.innerHTML=Array.from({length:9},(_,i)=>`<i class="edge" style="--i:${i}"></i>`).join("")+
+`<div class="face front"><div class="head"><div class="photo" id="ph">${PROFILE.name[0]}</div><div><div class="tag">${PROFILE.tag}</div><div class="name">${PROFILE.name}</div><div class="role">${PROFILE.role}</div></div></div>
+ <p class="lead">${PROFILE.lead}</p><div class="chips">${PROFILE.chips.map(c=>`<span>${c}</span>`).join("")}</div><div class="spacer"></div>
+ <div class="foot"><span>${PROFILE.foot[0]}</span><span>${PROFILE.foot[1]}</span></div></div>
+ <div class="face back"><h2>${PROFILE.aboutTitle}</h2>${PROFILE.about.map(t=>`<p>${t}</p>`).join("")}
+ <ul class="facts">${PROFILE.facts.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("")}</ul></div>`;
+const img=new Image();img.alt="";img.onload=()=>{$("ph").textContent="";$("ph").appendChild(img)};img.src=PROFILE.photo;
+
+let dims=null;
+function update(){
+  if(!dims)return;
+  const H=stage.clientHeight,fov=mv.getFieldOfView()*Math.PI/180,P=H/(2*Math.tan(fov/2)),o=mv.getCameraOrbit();
+  const k=P/o.radius,Hp=dims.y*k,w=S.w*Hp,h=S.h*Hp;       // px per meter at the target plane
+  world.style.perspective=P+"px";
+  pivot.style.transform=`rotateY(${-o.theta}rad)`;        // card follows the camera orbit
+  slab.style.cssText=`width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px;font-size:${w/22}px;--t:${S.t*Hp}px;--sheen:${(o.theta/Math.PI*50+50)%100};`+
+    `transform:translate3d(${S.x*Hp}px,${-S.y*Hp}px,${-S.z*Hp}px) rotateX(${S.tilt}deg)`;
+  world.classList.toggle("over",Math.cos(o.theta)<0);     // card passes in front of the character when seen from behind
+}
+mv.addEventListener("load",()=>{
+  const d=mv.getDimensions();dims={x:d.x,y:d.y,z:d.z};
+  $("msg").style.display="none";update();
+});
+mv.addEventListener("camera-change",update);
+mv.addEventListener("error",()=>{$("msg").style.display="block"});
+addEventListener("resize",update);
+$("pick").onchange=e=>{const f=e.target.files[0];if(f){dims=null;mv.src=URL.createObjectURL(f)}};
+</script>
+</body>
+</html>

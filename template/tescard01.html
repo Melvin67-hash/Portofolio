@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sertifikat & Kursus – 4 Kolom Proporsional</title>
+<style>
+  :root{
+    --teal:#0f7f78;
+    --teal-soft:#6cc8b1;
+    --ink:#14122b;
+    --muted:#6b6b76;
+    --yellow:#f6d400;
+    --spring:cubic-bezier(.34,1.56,.64,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:#fff;color:var(--ink);
+    padding:48px 24px 100px;
+    overflow-x:hidden; /* Mencegah scrollbar horizontal jika chip sedikit melewati tepi */
+  }
+  .section{max-width:1360px;margin:0 auto}
+  h2{font-size:36px;font-weight:900;letter-spacing:-.5px}
+  h2 span{color:var(--teal)}
+  .sub{color:var(--muted);margin:8px 0 48px;max-width:640px;line-height:1.55;font-size:16px}
+
+  /* Grid 4 Kolom dengan ruang aman di kiri & kanan untuk chip */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:22px;
+    padding:0 56px; /* Ruang aman agar chip kartu ujung kiri & kanan tidak kepotong layar */
+  }
+
+  /* Responsif Tablet & HP */
+  @media (max-width: 1100px){
+    .grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); padding:0 36px; }
+  }
+  @media (max-width: 600px){
+    .grid{ grid-template-columns:1fr; padding:0 16px; }
+  }
+
+  /* ---------- Kartu Proporsional untuk Sertifikat ---------- */
+  .card{
+    position:relative;
+    background:#fff;
+    border:2px solid #cfe9e3;
+    border-radius:16px;
+    cursor:pointer;
+    transition:transform .35s var(--spring), box-shadow .35s ease, border-color .25s ease;
+    will-change:transform;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-10px);
+    
+    /* 1. Mengubah warna garis pinggir (border) menjadi warna hijau mint yang tegas */
+    border-color: #34d399; 
+    
+    /* 2. Mengubah cahaya (glow) menjadi perpaduan ungu dan hijau pastel yang tegas */
+    box-shadow:
+      0 0 0 2px rgba(167, 139, 250, 0.45),   /* Pendaran luar warna ungu */
+      0 0 26px 6px rgba(52, 211, 153, 0.35),   /* Pendaran luar warna hijau mint */
+      0 18px 32px -10px rgba(20, 18, 43, 0.22); /* Bayangan bawah kartu */
+      
+    z-index:20;
+    outline:none;
+  }
+
+  /* 3. Mengubah warna latar belakang bodi kartu saat di-hover */
+  .card:hover .body,.card:focus-visible .body{
+    background: linear-gradient(135deg, rgba(237, 233, 254, 0.7), rgba(209, 250, 229, 0.7));
+  }
+
+  /* Rasio gambar sertifikat (lanskap 16:10, jauh lebih pendek & proporsional) */
+  .thumb{
+    position:relative;
+    aspect-ratio: 16 / 10; /* Otomatis menyesuaikan tinggi berdasarkan lebar kartu */
+    width:100%;
+    border-radius:14px 14px 0 0;
+    overflow:hidden;
+    background:var(--g);
+  }
+  .thumb img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .thumb::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.18),transparent 55%);
+    pointer-events:none;
+  }
+  .badge{
+    position:absolute;right:10px;bottom:10px;z-index:2;
+    display:flex;align-items:center;gap:5px;
+    background:rgba(10,40,40,.82);color:#fff;
+    font-size:11px;font-weight:700;
+    padding:4px 10px;border-radius:999px;
+  }
+
+  /* Padding body diringkas agar kartu tidak memanjang ke bawah */
+  .body{
+    position:relative;
+    padding:32px 16px 16px;
+    border-radius:0 0 14px 14px;
+    transition:background .3s;
+  }
+  .logo{
+    position:absolute;left:16px;top:-26px;z-index:3;
+    width:52px;height:52px;border-radius:12px;
+    background:#ffffff; /* Ubah background jadi putih jika logo NASA berlatar transparan */
+    color:#fff;
+    border:2.5px solid #fff;
+    display:grid;place-items:center;
+    overflow: hidden; /* Agar gambar tidak keluar dari sudut lengkung logo */
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+  }
+  
+  /* Tambahan agar elemen gambar di dalam logo otomatis pas */
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* atau 'contain' tergantung bentuk logo Anda */
+  }
+  .uni{
+    margin:-22px 0 10px 62px;
+    font-weight:700;font-size:12.5px;color:var(--teal);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .title{
+    font-size:15.5px;line-height:1.32;font-weight:800;letter-spacing:-.2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    min-height:41px;
+  }
+  .desc{
+    margin-top:8px;color:var(--muted);font-size:12.5px;line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .meta{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:10px;font-size:11.5px;font-weight:600;color:var(--teal);
+  }
+  .cta{
+    display:inline-block;margin-top:10px;
+    font-weight:700;font-size:12px;color:var(--teal);
+  }
+
+  /* ---------- Chip Skill Proporsional ---------- */
+  .chips{position:absolute;inset:0;pointer-events:none;z-index:5}
+  .chip{
+    position:absolute;left:50%;top:42%;
+    max-width:165px;
+    padding:4px 12px;border-radius:999px;
+    font-size:11.5px;font-weight:700;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+    background:#fff;border:1.5px solid var(--c);color:var(--c);
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.15);
+    filter:blur(2px);
+    transition:
+      transform .28s ease-in,
+      opacity .2s ease-in,
+      filter .2s ease-in;
+    transition-delay:calc(var(--i) * 18ms);
+  }
+  .card:hover .chip,.card:focus-visible .chip{
+    opacity:1;filter:blur(0);
+    /* Posisi x dan y dikalikan dengan skala kartu (--scale) agar tidak pernah melebar berlebihan */
+    transform:translate(
+      calc(-50% + (var(--x) * var(--scale, 1))),
+      calc(-50% + (var(--y) * var(--scale, 1)))
+    ) scale(var(--s,1));
+    transition:
+      transform .6s var(--spring),
+      opacity .25s ease-out,
+      filter .3s ease-out;
+    transition-delay:calc(var(--i) * 60ms);
+    animation:bob 3.2s ease-in-out calc(.7s + var(--i) * 120ms) infinite;
+  }
+  @keyframes bob{
+    0%,100%{margin-top:0}
+    50%{margin-top:-4px}
+  }
+  .c-teal  {--c:#1b8a80}
+  .c-pink  {--c:#d1247c}
+  .c-purple{--c:#8a3ee0}
+  .c-gold  {--c:#9c7c00;background:#fffbe0;border-color:#f3d835}
+  .c-ghost {--c:#4a4a58;background:rgba(255,255,255,.85);border-color:rgba(0,0,0,.12);backdrop-filter:blur(3px)}
+
+  @media (prefers-reduced-motion:reduce){
+    .card,.chip{transition-duration:.01ms!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<section class="section">
+  <h2><span>Sertifikat</span> & Kursus</h2>
+  <p class="sub">Pencapaian sertifikasi profesional dan keterampilan yang telah terselesaikan</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<script>
+/* Koordinat (x, y) sudah dikalibrasi ulang untuk kartu 4 kolom yang lebih ringkas */
+const courses = [
+  {
+    uni: "NASA ARSET",
+    code: '<img src="logo/logo_nasa.jpg" alt="Logo NASA" style="width:100%;height:100%;object-fit:contain;border-radius:12px;">',
+    title: "Fundamentals of Remote Sensing for Air Quality Applications",
+    desc: "Sertifikat resmi dari NASA Applied Remote Sensing Training Program yang mencakup pemanfaatan data penginderaan jauh satelit untuk memantau, menganalisis, dan mengevaluasi kualitas udara serta polusi atmosfer.",
+    grad:"linear-gradient(135deg,#7fb5d6,#3b6f94 55%,#c46a2b)",
+    // img: "path/ke/sertifikat1.jpg", // <-- Aktifkan baris ini untuk memakai foto sertifikat asli
+    img: "certificate/Nasa.png", // <--- Masukkan link atau path gambar sertifikat di sini
+    badge:"Sertifikat Resmi",
+    meta:["📅 2026","🏅 Verified"],
+    chips: [
+      ["Remote Sensing", "teal", 0, -115, 1],
+      ["Air Quality", "pink", -115, -45, .95],
+      ["Atmospheric Data", "purple", 115, 60, .95],
+      ["Pollution Monitoring", "gold", -105, 110, .95],
+      ["Environmental Science", "ghost", 10, 165, .95]
+    ]
+  },
+  {
+    uni:"Google", 
+    code: '<img src="logo/logo_google.jpg" alt="Google">',
+    title: "AI-Powered Performance Ads Certification",
+    desc: "Sertifikat resmi Google dalam optimalisasi iklan berbasis kecerdasan buatan dan strategi periklanan digital modern.",
+    grad:"linear-gradient(135deg,#5b1d55,#a8246f)",
+    img: "certificate/google.png", // <--- Masukkan link atau path gambar sertifikat di sini
+    badge:"Sertifikat Resmi",
+    meta:["📅 2026","🏅 Verified"],
+    chips:[
+      ["Google Ads",   "ghost",  85, -65, .95],
+      ["AI Performance",   "pink", -110, -30, .95],
+      ["Digital Marketing", "purple",115,  60, .95],
+      ["Ad Optimization", "teal", -105, 110, .95],
+      ["Campaign Strategy", "gold",   10, 165, .95]
+    ]
+  },
+  {
+    uni: "HP LIFE / HP Foundation",
+    code: '<img src="logo/logo_hp.jpg" alt="HP">',
+    title: "Critical Thinking in the AI Era",
+    desc: "Sertifikat pelatihan pengembangan kemampuan berpikir kritis di era AI, menyikapi bias informasi, serta verifikasi data.",
+    grad:"linear-gradient(135deg,#136e68,#2aa58d)",
+    img: "certificate/hp.png",
+    badge:"Sertifikat Resmi",
+    meta:["📅 2026","🏅 Verified"],
+    chips:[
+      ["Critical Thinking","teal",   95, -55, .95],
+      ["AI Era",     "pink",   75,  30, .95],
+      ["Fact-Checking",  "purple", 55, 130, .95],
+      ["Decision Making","gold", -110, -15, .95],
+      ["Digital Literacy", "ghost",-105, 100, .95]
+    ]
+  },
+  {
+    uni: "Tohoku University & gacco",
+    code: '<img src="logo/logo_tohoku.jpg" alt="Tohoku">',
+    title: "AI in Society (社会の中のAI)",
+    desc: "Sertifikat akademis mengenai perkembangan teknologi kecerdasan buatan, dampak sosial, dan masa depan hubungan manusia dengan AI.",
+    grad:"linear-gradient(135deg,#0f6f6b,#3fb59a)",
+    img: "certificate/tohoku.png",
+    badge:"Sertifikat Resmi",
+    meta:["📅 2026","🏅 Verified"],
+    chips:[
+      ["Artificial Intelligence","teal",  -110, -40, .95],
+      ["AI & Society",  "purple",  95,  15, .95],
+      ["Future Tech", "pink",  -100, 130, .95],
+      ["Ethics & Impact", "gold",    25, 165, .95],
+      ["Tohoku Univ", "ghost",  100, -75, .9]
+    ]
+  },
+
+
+
+
+
+
+  //<-- baris dua -->//
+
+  {
+    uni: "Hacktiv8 x IBM",
+    code: '<img src="logo/logo_hacktiv8.png" alt="Hacktiv8">',
+    title: "IT - AI Agent for Programming",
+    desc: "Sertifikat pencapaian program IBM SkillsBuild University Education yang diselenggarakan oleh Hacktiv8 Indonesia atas keberhasilan menyelesaikan proyek pembuatan AI Agent untuk pemrograman[cite: 14].",
+    grad: "linear-gradient(135deg,#0f6f6b,#3fb59a)",
+    img: "certificate/hacktiub-x-ibm.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["AI Agent", "teal", -110, -40, .95],
+      ["Programming", "purple", 95, 15, .95],
+      ["IBM SkillsBuild", "pink", -100, 130, .95],
+      ["Hacktiv8", "gold", 25, 165, .95],
+      ["Software Dev", "ghost", 100, -75, .9]
+    ]
+  },
+  {
+    uni: "ADBI Institute",
+    code: '<img src="logo/logo_adbi.png" alt="ADBI">',
+    title: "Cybersecurity",
+    desc: "Sertifikat kursus dari Asian Development Bank Institute (ADBI) yang mencakup pemahaman mendalam seputar prinsip-prinsip keamanan siber dan mitigasi ancaman digital[cite: 13].",
+    grad: "linear-gradient(135deg,#136e68,#2aa58d)",
+    img: "certificate/adbi-institute.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Cybersecurity", "teal", 95, -55, .95],
+      ["Threat Mitigation", "pink", 75, 30, .95],
+      ["Digital Defense", "purple", 55, 130, .95],
+      ["ADBI E-Learning", "gold", -110, -15, .95],
+      ["IT Security", "ghost", -105, 100, .95]
+    ]
+  },
+  {
+    uni: "Gacco x Google",
+    code: '<img src="logo/logo_gacco-x-google.png" alt="Gacco">',
+    title: "はじめてのサイバーセキュリティ (Introduction to Cybersecurity)",
+    desc: "Sertifikat kolaborasi gacco dan Grow with Google atas penyelesaian kursus dasar keamanan siber untuk melindungi data dan privasi di dunia digital[cite: 12].",
+    grad: "linear-gradient(135deg,#5b1d55,#a8246f)",
+    img: "certificate/gacco-x-google.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Cybersecurity", "ghost", 85, -65, .95],
+      ["Data Protection", "pink", -110, -30, .95],
+      ["Grow with Google", "purple", 115, 60, .95],
+      ["Security Basics", "teal", -105, 110, .95],
+      ["Digital Safety", "gold", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "UKRI / CLOSER",
+    code: '<img src="logo/logo_ukri.png" alt="UKRI">',
+    title: "An Introduction to Research Data, Metadata Management, and the FAIR Principles",
+    desc: "Sertifikat penyelesaian pelatihan mengenai pengenalan data penelitian, manajemen metadata, serta penerapan prinsip FAIR (Findable, Accessible, Interoperable, and Reusable)[cite: 11].",
+    grad: "linear-gradient(135deg,#7fb5d6,#3b6f94 55%,#c46a2b)",
+    img: "certificate/ukri.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Research Data", "teal", 0, -115, 1],
+      ["Metadata", "pink", -115, -45, .95],
+      ["FAIR Principles", "purple", 115, 60, .95],
+      ["Data Management", "gold", -105, 110, .95],
+      ["CLOSER", "ghost", 10, 165, .95]
+    ]
+  },
+
+
+  //<-- Baris Tiga -->//
+
+  {
+    uni: "University of Bristol",
+    code: '<img src="logo/logo_bristol.png" alt="Bristol">',
+    title: "AI Fundamentals: Unleash Your Potential",
+    desc: "Sertifikat dari University of Bristol yang membahas dasar-dasar kecerdasan buatan, cara kerjanya tanpa rumus rumit, penerapan di berbagai industri, serta etika dan dampaknya terhadap masyarakat[cite: 18, 19].",
+    grad: "linear-gradient(135deg,#8b0000,#dc143c)",
+    img: "certificate/bristol.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["AI Fundamentals", "teal", 0, -115, 1],
+      ["AI & Society", "pink", -115, -45, .95],
+      ["Critical Thinking", "purple", 115, 60, .95],
+      ["Ethics in AI", "gold", -105, 110, .95],
+      ["Bristol Univ", "ghost", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "Sungkyunkwan University",
+    code: '<img src="logo/logo_sungkyunkwan.jpg" alt="SKKU">',
+    title: "Pengantar Tekno-Geopolitik Rantai Nilai Semikonduktor",
+    desc: "Sertifikat dari Sungkyunkwan University (SKKU) yang mengupas tuntas dinamika global, rantai pasok, serta aspek tekno-geopolitik industri semikonduktor dunia.",
+    grad: "linear-gradient(135deg,#003865,#006699)",
+    img: "certificate/sungkyunkwan.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Semiconductors", "teal", 95, -55, .95],
+      ["Tech Geopolitics", "pink", 75, 30, .95],
+      ["Supply Chain", "purple", 55, 130, .95],
+      ["Global Industry", "gold", -110, -15, .95],
+      ["SKKU Korea", "ghost", -105, 100, .95]
+    ]
+  },
+  {
+    uni: "Universität Wien (iMooX)",
+    code: '<img src="logo/logo_wien.png" alt="Wien">',
+    title: "Digital Teaching Made Easy",
+    desc: "Sertifikat penyelesaian kursus daring dari Universität Wien melalui iMooX mengenai integrasi teknologi, pengelolaan eCampus, serta metode pengajaran digital yang efektif di ruang kelas[cite: 16].",
+    grad: "linear-gradient(135deg,#005b94,#4682b4)",
+    img: "certificate/wien.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Digital Teaching", "teal", 85, -65, .95],
+      ["eCampus", "pink", -110, -30, .95],
+      ["EdTech", "purple", 115, 60, .95],
+      ["Classroom Tech", "teal", -105, 110, .95],
+      ["Online Learning", "gold", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "OPSWAT Academy",
+    code: '<img src="logo/logo_swat.jpg" alt="OPSWAT">',
+    title: "Introduction to Critical Infrastructure Protection (ICIP)",
+    desc: "Sertifikat pelatihan dari OPSWAT Academy mengenai pengenalan perlindungan infrastruktur kritis (CIP), keamanan siber industrial, dan mitigasi ancaman aset vital[cite: 15].",
+    grad: "linear-gradient(135deg,#1b365d,#002060)",
+    img: "certificate/swat.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Critical Infrastructure", "teal", -110, -40, .95],
+      ["Cybersecurity", "purple", 95, 15, .95],
+      ["OPSWAT ICIP", "pink", -100, 130, .95],
+      ["Asset Protection", "gold", 25, 165, .95],
+      ["Security Standards", "ghost", 100, -75, .9]
+    ]
+  },
+
+
+
+  // <-- Baris Empat --> //
+
+  {
+    uni: "OpenLearning",
+    code: '<img src="logo/logo_open.jpg" alt="OpenLearning">',
+    title: "AI-Robust Assessment",
+    desc: "Sertifikat penyelesaian kursus mengenai perancangan asesmen yang andal dan tahan terhadap manipulasi kecerdasan buatan (AI) di platform OpenLearning[cite: 20].",
+    grad: "linear-gradient(135deg,#ff5722,#ff9800)",
+    img: "certificate/open.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["AI Assessment", "teal", -110, -40, .95],
+      ["OpenLearning", "purple", 95, 15, .95],
+      ["Robust Design", "pink", -100, 130, .95],
+      ["Education Tech", "gold", 25, 165, .95],
+      ["Evaluation", "ghost", 100, -75, .9]
+    ]
+  },
+  {
+    uni: "Gacco x Google for Education",
+    code: '<img src="logo/logo_gacco-x-google.png" alt="Gacco">',
+    title: "Google for Education: Core Apps (Google Forms)",
+    desc: "Sertifikat pelatihan kolaborasi gacco dan Grow with Google atas penguasaan aplikasi inti Google for Education, khususnya pemanfaatan Google Forms untuk pembelajaran[cite: 21].",
+    grad: "linear-gradient(135deg,#4285f4,#ea4335)",
+    img: "certificate/gacco-education.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Google Forms", "teal", 85, -65, .95],
+      ["EdTech", "pink", -110, -30, .95],
+      ["Grow with Google", "purple", 115, 60, .95],
+      ["Core Apps", "teal", -105, 110, .95],
+      ["Classroom Tools", "gold", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "MinnaLearn & Univ. of Helsinki",
+    code: '<img src="logo/logo_helenski.png" alt="Helsinki">',
+    title: "Elements of AI",
+    desc: "Sertifikat kursus online senilai 2 ECTS credits dari MinnaLearn dan University of Helsinki mengenai dasar-dasar kecerdasan buatan, metode machine learning, dan dampaknya[cite: 22].",
+    grad: "linear-gradient(135deg,#3f51b5,#00bcd4)",
+    img: "certificate/elemen.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Elements of AI", "teal", 95, -55, .95],
+      ["Univ. of Helsinki", "pink", 75, 30, .95],
+      ["Machine Learning", "purple", 55, 130, .95],
+      ["MinnaLearn", "gold", -110, -15, .95],
+      ["AI Basics", "ghost", -105, 100, .95]
+    ]
+  },
+  {
+    uni: "IBM SkillsBuild",
+    code: '<img src="logo/logo_ibm.png" alt="IBM">',
+    title: "Intelligent by Design: Build an AI Agent",
+    desc: "Sertifikat penyelesaian program IBM SkillsBuild atas keberhasilan merancang dan membangun agen kecerdasan buatan (AI Agent) secara cerdas[cite: 23].",
+    grad: "linear-gradient(135deg,#0f62fe,#002d9c)",
+    img: "certificate/ibm-build-an-ai-agent.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["AI Agent", "teal", 0, -115, 1],
+      ["IBM SkillsBuild", "pink", -115, -45, .95],
+      ["Intelligent Design", "purple", 115, 60, .95],
+      ["Automation", "gold", -105, 110, .95],
+      ["Development", "ghost", 10, 165, .95]
+    ]
+  },
+
+
+
+
+
+
+  // <-- Baris Lima -->//
+  {
+    uni: "Speak-Up Academy Hub",
+    code: '<img src="logo/logo_speak.png" alt="Speak-Up">',
+    title: "Basic Public Speaking: Kuasai Diri, Kuasai Panggung",
+    desc: "Sertifikat Program Belajar Nasional Basic Public Speaking yang diselenggarakan oleh Speak-Up Academy Hub untuk melatih rasa percaya diri dan teknik berbicara di depan audiens[cite: 28].",
+    grad: "linear-gradient(135deg,#7b1fa2,#ba68c8)",
+    img: "certificate/speak.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 16 Nov 2026", "🏅 Verified"],
+    chips: [
+      ["Public Speaking", "teal", 0, -115, 1],
+      ["Self-Growth", "pink", -115, -45, .95],
+      ["Voice & Leadership", "purple", 115, 60, .95],
+      ["Confidence", "gold", -105, 110, .95],
+      ["Speak-Up Hub", "ghost", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "HP LIFE / HP Foundation",
+    code: '<img src="logo/logo_hp.jpg" alt="HP">',
+    title: "Agile Project Management",
+    desc: "Sertifikat pelatihan dari HP LIFE mengenai penerapan metodologi Agile, pengelolaan proyek iteratif dan inkremental, serta pemanfaatan framework Scrum dan Kanban dalam tim[cite: 27].",
+    grad: "linear-gradient(135deg,#0096D6,#003366)",
+    img: "certificate/hp-agile.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Agile Management", "teal", 95, -55, .95],
+      ["Scrum & Kanban", "pink", 75, 30, .95],
+      ["Product Dev", "purple", 55, 130, .95],
+      ["HP LIFE", "gold", -110, -15, .95],
+      ["Project Planning", "ghost", -105, 100, .95]
+    ]
+  },
+  {
+    uni: "The Open University",
+    code: '<img src="logo/logo_the-open.jpg" alt="Open University">',
+    title: "Introduction to Cyber Security",
+    desc: "Sertifikat dari The Open University yang terakreditasi oleh National Cyber Security Centre mengenai dasar-dasar keamanan siber, manajemen risiko informasi, kriptografi, dan perlindungan data[cite: 25, 26].",
+    grad: "linear-gradient(135deg,#660066,#990099)",
+    img: "certificate/the-open.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Cyber Security", "teal", 85, -65, .95],
+      ["Risk Management", "pink", -110, -30, .95],
+      ["Cryptography", "purple", 115, 60, .95],
+      ["Network Security", "teal", -105, 110, .95],
+      ["The Open University", "gold", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "Sungkyunkwan University",
+    code: '<img src="logo/logo_sungkyunkwan.jpg" alt="SKKU">',
+    title: "추천 시스템을 위한 머신 러닝 (Machine Learning for Recommendation Systems)",
+    desc: "Sertifikat dari Sungkyunkwan University (SKKU) mengenai penerapan algoritma dan model machine learning khusus untuk membangun dan mengoptimalkan sistem rekomendasi[cite: 24].",
+    grad: "linear-gradient(135deg,#003865,#006699)",
+    img: "certificate/machine-learning.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Recommendation Sys", "teal", -110, -40, .95],
+      ["Machine Learning", "purple", 95, 15, .95],
+      ["SKKU Korea", "pink", -100, 130, .95],
+      ["Algorithms", "gold", 25, 165, .95],
+      ["Data Science", "ghost", 100, -75, .9]
+    ]
+  },
+
+
+
+  //<-- Baris Enam -->//
+
+  {
+    uni: "OPSWAT Academy",
+    code: '<img src="logo/logo_swat.jpg" alt="OPSWAT">',
+    title: "OPSWAT Cybersecurity Fundamentals Associate (OCFA)",
+    desc: "Sertifikat resmi dari OPSWAT Academy yang mengesahkan kompetensi dasar dalam bidang keamanan siber, proteksi infrastruktur, dan manajemen ancaman digital[cite: 29].",
+    grad: "linear-gradient(135deg,#1b365d,#002060)",
+    img: "certificate/swat-cyber.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Cybersecurity", "teal", -110, -40, .95],
+      ["OCFA Associate", "purple", 95, 15, .95],
+      ["Threat Management", "pink", -100, 130, .95],
+      ["OPSWAT Academy", "gold", 25, 165, .95],
+      ["Security Basics", "ghost", 100, -75, .9]
+    ]
+  },
+  {
+    uni: "Graz University of Technology (iMooX)",
+    code: '<img src="logo/logo_graz.png" alt="TU Graz">',
+    title: "Level-Up: A Peek into Computer Science",
+    desc: "Sertifikat kursus dari Graz University of Technology (TU Graz) mengenai pengenalan ilmu komputer, dasar pemrograman Python, kecerdasan buatan, dan pengolahan data[cite: 30].",
+    grad: "linear-gradient(135deg,#e3000f,#333333)",
+    img: "certificate/graz.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Computer Science", "teal", 85, -65, .95],
+      ["Python Programming", "pink", -110, -30, .95],
+      ["TU Graz", "purple", 115, 60, .95],
+      ["Data Structures", "teal", -105, 110, .95],
+      ["Algorithms", "gold", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "Hasso Plattner Institute (openHPI)",
+    code: '<img src="logo/logo_hasso.png" alt="openHPI">',
+    title: "Introduction to Enterprise Applications",
+    desc: "Sertifikat dari openHPI (Hasso Plattner Institute) mengenai digitalisasi proses bisnis, sistem ERP, manajemen rantai pasok, CRM, serta platform cloud perusahaan[cite: 31].",
+    grad: "linear-gradient(135deg,#0055a5,#002855)",
+    img: "certificate/hasso.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Enterprise Apps", "teal", 95, -55, .95],
+      ["ERP Systems", "pink", 75, 30, .95],
+      ["Business Processes", "purple", 55, 130, .95],
+      ["openHPI", "gold", -110, -15, .95],
+      ["Cloud Platforms", "ghost", -105, 100, .95]
+    ]
+  },
+  {
+    uni: "Gacco x Grow with Google",
+    code: '<img src="logo/logo_gacco-x-google.png" alt="Gacco">',
+    title: "はじめてのデジタル変革 (自治体編) - Digital Transformation",
+    desc: "Sertifikat kolaborasi gacco dan Grow with Google atas penyelesaian kursus pengenalan transformasi digital khusus sektor publik dan pemerintahan daerah (自治体編)[cite: 32].",
+    grad: "linear-gradient(135deg,#ea4335,#4285f4)",
+    img: "certificate/gacco-digital.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Digital Transformation", "teal", 0, -115, 1],
+      ["Public Sector", "pink", -115, -45, .95],
+      ["Grow with Google", "purple", 115, 60, .95],
+      ["Gov Tech", "gold", -105, 110, .95],
+      ["Innovation", "ghost", 10, 165, .95]
+    ]
+  },
+
+
+  //<-- Baris Enam -->//
+
+  {
+    uni: "IBM SkillsBuild",
+    code: '<img src="logo/logo_ibm.png" alt="IBM">',
+    title: "Lab: Troubleshoot Your Code Using IBM Bob",
+    desc: "Sertifikat praktikum IBM SkillsBuild mengenai teknik pemecahan masalah dan perbaikan kode pemrograman (troubleshooting) menggunakan asisten IBM Bob[cite: 36].",
+    grad: "linear-gradient(135deg,#0f62fe,#002d9c)",
+    img: "certificate/ibm-lab.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Troubleshooting", "teal", 0, -115, 1],
+      ["IBM Bob", "pink", -115, -45, .95],
+      ["Code Debugging", "purple", 115, 60, .95],
+      ["IBM SkillsBuild", "gold", -105, 110, .95],
+      ["Programming Lab", "ghost", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "IBM SkillsBuild",
+    code: '<img src="logo/logo_ibm.png" alt="IBM">',
+    title: "Introduction to Large Language Models",
+    desc: "Sertifikat penyelesaian program IBM SkillsBuild yang membahas pengenalan dasar mengenai Large Language Models (LLM) dan aplikasinya[cite: 35].",
+    grad: "linear-gradient(135deg,#0f62fe,#002d9c)",
+    img: "certificate/ibm-large.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Large Language Models", "teal", 95, -55, .95],
+      ["IBM SkillsBuild", "pink", 75, 30, .95],
+      ["AI Technology", "purple", 55, 130, .95],
+      ["Natural Language", "gold", -110, -15, .95],
+      ["Innovation", "ghost", -105, 100, .95]
+    ]
+  },
+  {
+    uni: "HP LIFE / HP Foundation",
+    code: '<img src="logo/logo_hp.jpg" alt="HP">',
+    title: "Introduction to Cybersecurity Awareness",
+    desc: "Sertifikat pelatihan dari HP LIFE mengenai pengenalan ancaman umum keamanan siber serta cara dasar menjaga keamanan data dan informasi secara online[cite: 34].",
+    grad: "linear-gradient(135deg,#0096D6,#003366)",
+    img: "certificate/hp-cyber.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Cyber Awareness", "teal", 85, -65, .95],
+      ["Data Security", "pink", -110, -30, .95],
+      ["Threats Protection", "purple", 115, 60, .95],
+      ["HP LIFE", "teal", -105, 110, .95],
+      ["Online Safety", "gold", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "Hasso Plattner Institute (openHPI)",
+    code: '<img src="logo/logo_hasso.png" alt="openHPI">',
+    title: "Efficient AI for Weather Forecasting",
+    desc: "Sertifikat dari openHPI mengenai fondasi peramalan cuaca berbasis AI, dataset CERRA, fine-tuning model cuaca menggunakan LoRA, WeatherBench2, dan model Pangu[cite: 33].",
+    grad: "linear-gradient(135deg,#0055a5,#002855)",
+    img: "certificate/hasso2.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["AI Weather", "teal", -110, -40, .95],
+      ["CERRA Dataset", "purple", 95, 15, .95],
+      ["LoRA Fine-Tuning", "pink", -100, 130, .95],
+      ["openHPI", "gold", 25, 165, .95],
+      ["WeatherBench2", "ghost", 100, -75, .9]
+    ]
+  },
+
+
+
+  //<-- Baris Tujuh -->//
+
+  {
+    uni: "IBM SkillsBuild",
+    code: '<img src="logo/logo_ibm.png" alt="IBM">',
+    title: "Craft Precise Prompt for AI Models",
+    desc: "Sertifikat penyelesaian program IBM SkillsBuild mengenai teknik dan strategi menyusun prompt yang presisi dan efektif untuk model kecerdasan buatan[cite: 37].",
+    grad: "linear-gradient(135deg,#0f62fe,#002d9c)",
+    img: "certificate/ibm6.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Prompt Engineering", "teal", -110, -40, .95],
+      ["AI Models", "purple", 95, 15, .95],
+      ["IBM SkillsBuild", "pink", -100, 130, .95],
+      ["Precision Design", "gold", 25, 165, .95],
+      ["AI Interaction", "ghost", 100, -75, .9]
+    ]
+  },
+  {
+    uni: "IBM SkillsBuild",
+    code: '<img src="logo/logo_ibm.png" alt="IBM">',
+    title: "The Rise of Multiagent Systems",
+    desc: "Sertifikat program IBM SkillsBuild yang mengupas tuntas perkembangan, arsitektur, dan ekosistem sistem multi-agen (multiagent systems) dalam teknologi AI[cite: 38].",
+    grad: "linear-gradient(135deg,#0f62fe,#002d9c)",
+    img: "certificate/ibm7.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Multiagent Systems", "teal", 85, -65, .95],
+      ["AI Architecture", "pink", -110, -30, .95],
+      ["IBM SkillsBuild", "purple", 115, 60, .95],
+      ["Autonomous Agents", "teal", -105, 110, .95],
+      ["Advanced Tech", "gold", 10, 165, .95]
+    ]
+  },
+  {
+    uni: "IBM SkillsBuild",
+    code: '<img src="logo/logo_ibm.png" alt="IBM">',
+    title: "Web Development Basics",
+    desc: "Sertifikat pelatihan dasar-dasar pengembangan web dari IBM SkillsBuild, mencakup fondasi pembuatan halaman web dan teknologi web esensial[cite: 39].",
+    grad: "linear-gradient(135deg,#0f62fe,#002d9c)",
+    img: "certificate/ibm4.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Web Development", "teal", 95, -55, .95],
+      ["HTML/CSS Basics", "pink", 75, 30, .95],
+      ["Frontend Skills", "purple", 55, 130, .95],
+      ["IBM SkillsBuild", "gold", -110, -15, .95],
+      ["Coding Foundation", "ghost", -105, 100, .95]
+    ]
+  },
+  {
+    uni: "IBM SkillsBuild",
+    code: '<img src="logo/logo_ibm.png" alt="IBM">',
+    title: "Enterprise Design Thinking Co-Creator",
+    desc: "Sertifikat resmi dari IBM SkillsBuild sebagai Co-Creator dalam Enterprise Design Thinking, berfokus pada kolaborasi, inovasi, dan pemecahan masalah yang berpusat pada pengguna[cite: 40].",
+    grad: "linear-gradient(135deg,#0f62fe,#002d9c)",
+    img: "certificate/ibm5.png",
+    badge: "Sertifikat Resmi",
+    meta: ["📅 2026", "🏅 Verified"],
+    chips: [
+      ["Design Thinking", "teal", 0, -115, 1],
+      ["Co-Creator", "pink", -115, -45, .95],
+      ["Enterprise Innovation", "purple", 115, 60, .95],
+      ["IBM SkillsBuild", "gold", -105, 110, .95],
+      ["User-Centric", "ghost", 10, 165, .95]
+    ]
+  }
+  
+];
+
+const grid = document.getElementById('grid');
+
+grid.innerHTML = courses.map(c => `
+  <article class="card" tabindex="0">
+    <div class="thumb" style="--g:${c.grad}">
+      ${c.img ? `<img src="${c.img}" alt="${c.title}">` : ''}
+      ${c.badge ? `<span class="badge">🏅 ${c.badge}</span>` : ''}
+    </div>
+    <div class="body">
+      <div class="logo">${c.code}</div>
+      <div class="uni">${c.uni}</div>
+      <h3 class="title">${c.title}</h3>
+      <p class="desc">${c.desc}</p>
+      <div class="meta">${c.meta.map(m=>`<span>${m}</span>`).join('')}</div>
+      <span class="cta">Lihat sertifikat →</span>
+    </div>
+    <div class="chips" aria-hidden="true">
+      ${c.chips.map(([t,col,x,y,s],i)=>
+        `<span class="chip c-${col}" style="--x:${x}px;--y:${y}px;--s:${s};--i:${i}">${t}</span>`
+      ).join('')}
+    </div>
+  </article>
+`).join('');
+
+/* Penyesuaian Otomatis JS: Menjaga agar chip tidak keluar batas layar kiri/kanan saat di-hover */
+function adjustChipBounds() {
+  const cards = document.querySelectorAll('.card');
+  const viewportWidth = window.innerWidth;
+  const safeMargin = 16; // jarak aman dari tepi layar (px)
+
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    // Skala proporsional berdasarkan lebar kartu saat ini (referensi lebar ideal 270px)
+    const widthScale = Math.min(1.1, Math.max(0.75, rect.width / 270));
+    card.style.setProperty('--scale', widthScale.toFixed(2));
+
+    const cardCenterX = rect.left + rect.width / 2;
+    const chips = card.querySelectorAll('.chip');
+
+    chips.forEach(chip => {
+      const rawX = parseFloat(chip.style.getPropertyValue('--x')) || 0;
+      const scaledX = rawX * widthScale;
+      const estimatedHalfChip = 75; // perkiraan setengah lebar chip
+
+      // Cek apakah chip menabrak batas kiri layar
+      if (cardCenterX + scaledX - estimatedHalfChip < safeMargin) {
+        const clampedX = (safeMargin + estimatedHalfChip - cardCenterX) / widthScale;
+        chip.style.setProperty('--x', `${Math.round(clampedX)}px`);
+      }
+      // Cek apakah chip menabrak batas kanan layar
+      else if (cardCenterX + scaledX + estimatedHalfChip > viewportWidth - safeMargin) {
+        const clampedX = (viewportWidth - safeMargin - estimatedHalfChip - cardCenterX) / widthScale;
+        chip.style.setProperty('--x', `${Math.round(clampedX)}px`);
+      }
+    });
+  });
+}
+
+window.addEventListener('load', adjustChipBounds);
+window.addEventListener('resize', adjustChipBounds);
+</script>
+</body>
+</html>

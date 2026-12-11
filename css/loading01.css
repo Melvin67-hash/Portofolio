@@ -1,0 +1,74 @@
+/* css/loading.css — layar loading: kolom naik bergantian dari kiri ke kanan */
+
+/* ====== UBAH WARNA DI SINI ====== */
+#pre{
+  --pre-bg:linear-gradient(135deg,#ffe0e5 0%,#ff8ea0 48%,#b30f28 100%);
+  --pre-ink:white;   /* warna teks */
+}
+/* ====== PENGATURAN KARAKTER ====== */
+#pre{
+  --spider-h:clamp(140px,28vh,220px);  /* tinggi karakter */
+  --bob-dist:18px;                     /* jarak naik-turun */
+  --bob-time:2.4s;                     /* satu siklus naik+turun */
+}
+/* ================================= */
+
+html.is-loading{overflow:hidden}
+
+#pre{
+  position:fixed;inset:0;z-index:99999;
+  display:grid;align-content:center;justify-items:center;row-gap:clamp(14px,3vh,28px);
+  animation:preFallback 0s linear 20s forwards; /* jaga-jaga: kalau JS gagal, layar hilang sendiri setelah 20 dtk */
+}
+@keyframes preFallback{to{visibility:hidden}}
+
+/* 10 kolom; tiap kolom menampilkan potongan gradien yang sama sehingga menyatu */
+#pre i{
+  position:absolute;top:0;height:100%;
+  left:calc(var(--i) * 10vw);width:calc(10vw + 1px);
+  background:var(--pre-bg);
+  background-size:100vw 100%;
+  background-position:calc(var(--i) * -10vw) 0;
+  transition:transform .8s cubic-bezier(.76,0,.24,1);
+  transition-delay:calc(var(--i) * .07s);
+  will-change:transform;
+}
+#pre.go i{transform:translateY(-101%)}
+
+/* ===== karakter menggantung: naik-turun, loop mulus ===== */
+.pre-spider{
+  position:relative;height:var(--spider-h);
+  font-size:var(--spider-h);          /* acuan em untuk benang */
+  animation:spiderBob var(--bob-time) ease-in-out infinite alternate;
+  will-change:transform;
+  transition:opacity .4s ease;
+}
+.pre-spider img{display:block;filter:drop-shadow(0 6px 14px rgba(60,0,10,.35));height:100%;width:auto;user-select:none;-webkit-user-drag:none}
+/* benang: menyambung dari ujung benang di gambar sampai ke atas layar */
+.pre-spider::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% - 2px);
+  width:.052em;margin-left:-.026em;height:100vh;
+  background:linear-gradient(90deg,#4a4a4a 0 14%,#d2d2d2 14% 86%,#4a4a4a 86%);
+}
+/* alternate + ease-in-out: kecepatan 0 di titik atas & bawah, jadi tidak ada patahan saat looping */
+@keyframes spiderBob{
+  from{transform:translateY(calc(var(--bob-dist) * -1))}
+  to  {transform:translateY(var(--bob-dist))}
+}
+#pre.out .pre-spider{opacity:0}
+
+#pre p{
+  position:relative;margin:0;padding:0 24px;text-align:center;
+  color:var(--pre-ink);
+  font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:800;letter-spacing:-.01em;font-size:clamp(22px,3.2vw,36px);
+  opacity:0;filter:blur(14px);
+  transition:opacity .9s ease,filter .9s ease;
+}
+#pre.show p{opacity:1;filter:blur(0)}
+#pre.out p{opacity:0;filter:blur(12px);transition-duration:.4s}
+
+@media (prefers-reduced-motion:reduce){
+  #pre i{transition-duration:.01s;transition-delay:0s}
+  .pre-spider{animation:none}
+}

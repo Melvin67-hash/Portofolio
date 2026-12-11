@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kursus Populer – Kartu Hover dengan Chip Skill</title>
+<style>
+  :root{
+    --teal:#0f7f78;
+    --teal-soft:#6cc8b1;
+    --ink:#14122b;
+    --muted:#6b6b76;
+    --yellow:#f6d400;
+    --card-w:325px;
+    --spring:cubic-bezier(.34,1.56,.64,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:#fff;color:var(--ink);
+    padding:56px 24px 120px;
+  }
+  .section{max-width:1480px;margin:0 auto}
+  h2{font-size:40px;font-weight:900;letter-spacing:-.5px}
+  h2 span{color:var(--teal)}
+  .sub{color:var(--muted);margin:10px 0 56px;max-width:640px;line-height:1.6;font-size:17px}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(var(--card-w),1fr));
+    gap:26px;
+    padding:0 clamp(24px,7vw,110px);  /* ruang untuk chip yang keluar dari sisi kartu */
+  }
+
+  /* ---------- Kartu ---------- */
+  .card{
+    position:relative;
+    background:#fff;
+    border:2px solid #cfe9e3;
+    border-radius:18px;
+    cursor:pointer;
+    transition:transform .35s var(--spring), box-shadow .35s ease, border-color .25s ease;
+    will-change:transform;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-14px);
+    border-color:var(--yellow);
+    box-shadow:
+      0 0 0 1px rgba(246,212,0,.55),
+      0 0 26px 6px rgba(246,212,0,.35),
+      0 22px 40px -12px rgba(20,18,43,.28);
+    z-index:20;
+    outline:none;
+  }
+  .card:hover .body,.card:focus-visible .body{background:#f7fbfa}
+
+  .thumb{
+    position:relative;height:195px;
+    border-radius:16px 16px 0 0;overflow:hidden;
+    background:var(--g);
+  }
+  .thumb::after{ /* kilau halus */
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.18),transparent 55%);
+  }
+  .badge{
+    position:absolute;right:14px;bottom:14px;z-index:2;
+    display:flex;align-items:center;gap:6px;
+    background:rgba(10,40,40,.82);color:#fff;
+    font-size:12px;font-weight:700;
+    padding:6px 12px;border-radius:999px;
+  }
+  .body{
+    position:relative;
+    padding:46px 20px 20px;
+    border-radius:0 0 16px 16px;
+    transition:background .3s;
+  }
+  .logo{
+    position:absolute;left:20px;top:-37px;z-index:3;
+    width:74px;height:74px;border-radius:16px;
+    background:var(--teal-soft);color:#fff;
+    border:3px solid #fff;
+    display:grid;place-items:center;
+    font-weight:800;font-size:22px;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+  }
+  .uni{margin:-30px 0 14px 88px;font-weight:700;font-size:15px;color:var(--teal);min-height:22px}
+  .title{
+    font-size:19px;line-height:1.28;font-weight:900;letter-spacing:-.2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .desc{
+    margin-top:12px;color:var(--muted);font-size:14px;line-height:1.55;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .meta{display:flex;gap:16px;margin-top:14px;font-size:13px;font-weight:600;color:var(--teal)}
+  .cta{
+    display:inline-block;margin-top:14px;
+    font-weight:700;font-size:13px;color:var(--teal);
+  }
+
+  /* ---------- Chip skill ---------- */
+  .chips{position:absolute;inset:0;pointer-events:none;z-index:5}
+  .chip{
+    position:absolute;left:50%;top:38%;
+    max-width:210px;
+    padding:6px 16px;border-radius:999px;
+    font-size:13px;font-weight:700;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+    background:#fff;border:1.5px solid var(--c);color:var(--c);
+    box-shadow:0 3px 10px rgba(0,0,0,.10);
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.15);
+    filter:blur(2px);
+    transition:
+      transform .28s ease-in,
+      opacity .2s ease-in,
+      filter .2s ease-in;
+    transition-delay:calc(var(--i) * 18ms);
+  }
+  .card:hover .chip,.card:focus-visible .chip{
+    opacity:1;filter:blur(0);
+    transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s,1));
+    transition:
+      transform .6s var(--spring),
+      opacity .25s ease-out,
+      filter .3s ease-out;
+    transition-delay:calc(var(--i) * 60ms);
+    animation:bob 3.2s ease-in-out calc(.7s + var(--i) * 120ms) infinite;
+  }
+  @keyframes bob{
+    0%,100%{margin-top:0}
+    50%{margin-top:-5px}
+  }
+  /* variasi warna */
+  .c-teal  {--c:#1b8a80}
+  .c-pink  {--c:#d1247c}
+  .c-purple{--c:#8a3ee0}
+  .c-gold  {--c:#9c7c00;background:#fffbe0;border-color:#f3d835}
+  .c-ghost {--c:#4a4a58;background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.08);backdrop-filter:blur(3px)}
+
+  @media (prefers-reduced-motion:reduce){
+    .card,.chip{transition-duration:.01ms!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<section class="section">
+  <h2><span>Kursus</span> Populer</h2>
+  <p class="sub">Kursus yang disukai pelajar kami — masing-masing terkait dengan hasil karier nyata</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<script>
+/* Data kartu. Posisi chip (x,y) dalam px relatif ke titik tengah-atas kartu. */
+const courses = [
+  {
+    uni:"Universiti Sains Malaysia", code:"UN",
+    title:"Module 1: Basics Research Methodology for Health Sciences",
+    desc:"This course will cover the important topics of research methods for healthcare professionals. Do join now and embark on your research journey.",
+    grad:"linear-gradient(135deg,#7fb5d6,#3b6f94 55%,#c46a2b)",
+    meta:["⏱ 6 Weeks","📚 Self-paced"],
+    chips:[
+      ["Critically evaluate infor…","gold",  0,-150, 1],
+      ["Apply research ethics …","teal",   -235,-70, 1],
+      ["Statistics","pink",               -230, 215, .9],
+      ["Data quality assessment","purple", 25, 275, 1],
+      ["Research design","ghost",          210,-30, .95]
+    ]
+  },
+  {
+    uni:"UNSW Sydney", code:"UN",
+    title:"Artificial Intelligence and Machine Learning: In-Depth",
+    desc:"You've heard of AI, but do you understand it? Learn AI today: explore algorithms, apply machine learning, solve problems and more.",
+    grad:"linear-gradient(135deg,#5b1d55,#a8246f)",
+    meta:["⏱ 50 hours","📚 Self-paced"],
+    chips:[
+      ["Analytics and Computa…","ghost", 150,-85, 1],
+      ["Solve problems","pink",           -220,-40, .95],
+      ["Neural networks","purple",         225, 90, 1],
+      ["Python","teal",                   -210,170, 1],
+      ["Model evaluation","gold",           10,280, .95]
+    ]
+  },
+  {
+    uni:"Temasek Polytechnic", code:"TE",
+    title:"Big Data and Analytics in Business",
+    desc:"Are you ready to explore what it takes to collect and analyse Big Data in the context of business and market needs?",
+    grad:"linear-gradient(135deg,#136e68,#2aa58d)",
+    badge:"→ 528 pelajar aktif",
+    meta:["⏱ 6 Weeks","📚 Self-paced"],
+    chips:[
+      ["Artificial neural networks","teal", 180,-70, 1],
+      ["Deep learning","pink",              120, 40, 1],
+      ["Digital content creation","purple", 95,205, 1],
+      ["Business analytics","gold",        -230,-20, .95],
+      ["SQL","ghost",                      -215,150, .95]
+    ]
+  },
+  {
+    uni:"University of the Philippines Manila", code:"UP",
+    title:"Generative AI for Health Professions Educators",
+    desc:"Are you already using AI in your teaching? Discover practical ways of integrating generative AI in your courses.",
+    grad:"linear-gradient(135deg,#0f6f6b,#3fb59a)",
+    meta:["⏱ 4 Weeks","📚 Self-paced"],
+    chips:[
+      ["Prompt engineering","teal",   -220,-50, 1],
+      ["Digital literacy","purple",     200, 20, 1],
+      ["Curriculum design","pink",     -200,210, .95],
+      ["Ethics in AI","gold",           40,285, 1],
+      ["Teaching","ghost",             230,-100, .9]
+    ]
+  }
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = courses.map(c => `
+  <article class="card" tabindex="0">
+    <div class="thumb" style="--g:${c.grad}">
+      ${c.badge ? `<span class="badge">💼 ${c.badge}</span>` : ''}
+    </div>
+    <div class="body">
+      <div class="logo">${c.code}</div>
+      <div class="uni">${c.uni}</div>
+      <h3 class="title">${c.title}</h3>
+      <p class="desc">${c.desc}</p>
+      <div class="meta">${c.meta.map(m=>`<span>${m}</span>`).join('')}</div>
+      <span class="cta">Lihat kursus →</span>
+    </div>
+    <div class="chips" aria-hidden="true">
+      ${c.chips.map(([t,col,x,y,s],i)=>
+        `<span class="chip c-${col}" style="--x:${x}px;--y:${y}px;--s:${s};--i:${i}">${t}</span>`
+      ).join('')}
+    </div>
+  </article>
+`).join('');
+</script>
+</body>
+</html>

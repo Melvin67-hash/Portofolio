@@ -1,0 +1,386 @@
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0px;
+  gap: 32px;
+}
+
+.about-3D {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  height: 90vh;
+  min-height: 500px;
+  overflow: visible;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 10;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0d0c22;
+  max-width: 500px;
+  height: auto;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 100px;
+}
+
+.hero-container *,
+.hero-container *::before,
+.hero-container *::after {
+  box-sizing: border-box;
+}
+
+/* Toggle Switch Styling */
+.hero-container .toggle-wrapper {
+  position: relative;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  background-color: #f8f7f9;
+  padding: 4px;
+  border-radius: 999px;
+  margin-bottom: 26px;
+}
+
+.hero-container .toggle-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6e6d7a;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.25s ease;
+}
+
+.hero-container .toggle-btn:not(.active):hover {
+  background-color: #fdecf3;
+  color: #d7141f;
+}
+
+.hero-container .toggle-btn.active {
+  background-color: #d7141f;
+  color: #ffffff;
+  border: 1px solid #d7141f;
+  box-shadow: 0 4px 12px rgba(215, 20, 31, 0.28);
+}
+
+/* =========================================================
+   ANIMASI SWIPE KIRI / KANAN
+   ========================================================= */
+.hero-slider-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+
+.hero-slider-track {
+  display: flex;
+  width: 200%;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Saat GET HIRED aktif: geser track ke kiri (-50%) */
+.hero-slider-track.show-about {
+  transform: translateX(-50%);
+}
+
+.hero-slide {
+  width: 50%;
+  flex-shrink: 0;
+  padding-right: 8px;
+}
+
+/* Heading Styling */
+.hero-container .hero-title {
+  margin: 0 0 24px 0;
+  font-size: clamp(2rem, 3vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #0d0c22;
+}
+
+.hero-container .hero-title .highlight {
+  color: #d7141f;
+}
+
+/* Paragraf About Me */
+.hero-container .about-me-desc {
+  margin: 0 0 32px 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4a495c;
+  font-weight: 400;
+}
+
+.hero-container .about-me-desc strong {
+  color: #0d0c22;
+  font-weight: 700;
+}
+
+/* Checklist Styling */
+.hero-container .feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-container .feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2c2b3f;
+  margin: 0;
+}
+
+.hero-container .check-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #fdecf3;
+  color: #d7141f;
+  flex-shrink: 0;
+}
+
+/* CTA Button Styling */
+.hero-container .cta-button {
+  position: relative;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background-color: #d7141f;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 52%27 width=%27200%27 height=%2752%27%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%236e0a14%27 stroke-opacity=%27.75%27 stroke-width=%272.3%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M200 0L192.0 229.9M200 0L113.8 213.3M200 0L40.2 165.4M200 0L-10.1 93.5M200 0L-29.9 8.0M199.2 22.0Q196.3 17.2 191.8 20.4M191.8 20.4Q190.4 14.8 184.7 15.8M184.7 15.8Q185.6 10.1 179.9 8.9M179.9 8.9Q182.9 4.0 178.0 0.8M198.4 46.0Q192.3 36.0 182.8 42.7M182.8 42.7Q180.0 30.9 168.0 33.1M168.0 33.1Q169.9 21.1 158.0 18.7M158.0 18.7Q164.1 8.3 154.0 1.6M197.4 74.0Q187.7 57.9 172.3 68.6M172.3 68.6Q167.8 49.6 148.6 53.2M148.6 53.2Q151.5 34.0 132.4 30.1M132.4 30.1Q142.3 13.3 126.0 2.6M196.3 105.9Q182.4 82.9 160.3 98.3M160.3 98.3Q153.8 71.1 126.4 76.3M126.4 76.3Q130.5 48.6 103.2 43.1M103.2 43.1Q117.4 19.1 94.1 3.7M195.0 143.9Q176.0 112.7 146.1 133.5M146.1 133.5Q137.3 96.6 100.0 103.6M100.0 103.6Q105.6 66.1 68.4 58.6M68.4 58.6Q87.8 25.9 56.1 5.0M193.4 189.9Q168.4 148.7 128.8 176.2M128.8 176.2Q117.2 127.5 68.0 136.7M68.0 136.7Q75.5 87.2 26.4 77.3M26.4 77.3Q51.9 34.2 10.1 6.6%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%27.95%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #ee2a33 0%, #c8101a 55%, #9c0b16 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right top, center;
+  background-size: auto 100%, 100% 100%;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  touch-action: manipulation;
+  text-shadow: 0 1px 2px rgba(70, 0, 10, 0.6);
+  box-shadow: 0 6px 16px rgba(215, 20, 31, 0.32);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-container .cta-button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(215, 20, 31, 0.4);
+}
+
+.hero-container .sparkle-icon {
+  color: #ffffff;
+}
+
+/* Responsif untuk Mobile & Tablet */
+@media (max-width: 768px) {
+  .about {
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .about-3D {
+    flex: none;
+    width: 100%;
+    height: 380px;
+    min-height: 320px;
+    z-index: 1;
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 10;
+    max-width: 100%;
+    padding: 4px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    margin-top: 100px;
+  }
+
+  .hero-container .toggle-wrapper,
+  .hero-container .cta-button {
+    position: relative;
+    z-index: 15;
+    touch-action: manipulation;
+  }
+
+  .hero-slide {
+    padding-right: 0;
+    padding-left: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .hero-container .hero-title {
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-container .about-me-desc {
+    font-size: 11.5px;
+    line-height: 1.55;
+    margin-bottom: 20px;
+    max-width: 92%;
+  }
+
+  .hero-container .feature-list {
+    align-items: flex-end;
+    gap: 8px;
+    margin: 0 0 20px 0;
+  }
+
+  .hero-container .feature-item {
+    flex-direction: row-reverse;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .hero-container .cta-button {
+    width: auto;
+    min-width: 50%;
+    justify-content: center;
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+
+  .hero-container .check-icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   ANIMASI MASUK HERO CONTAINER (CLIP-PATH & SLIDE REVEAL)
+   ========================================================= */
+@keyframes heroClipSlideIn {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-24px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroPopBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateX(-12px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) translateX(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+/* Kondisi awal sebelum di-scroll ke area ini */
+.hero-container .toggle-wrapper,
+.hero-container .hero-slide:first-child .hero-title,
+.hero-container .hero-slide:first-child .feature-item,
+.hero-container .hero-slide:first-child .cta-button {
+  opacity: 0;
+}
+
+/* Saat kelas .is-revealed ditambahkan oleh JS */
+.hero-container.is-revealed .toggle-wrapper {
+  animation: heroPopBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.hero-container.is-revealed .hero-slide:first-child .hero-title {
+  animation: heroClipSlideIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+}
+
+.hero-container.is-revealed .hero-slide:first-child .feature-item:nth-child(1) {
+  animation: heroPopBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.hero-container.is-revealed .hero-slide:first-child .feature-item:nth-child(2) {
+  animation: heroPopBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.47s forwards;
+}
+
+.hero-container.is-revealed .hero-slide:first-child .feature-item:nth-child(3) {
+  animation: heroPopBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.59s forwards;
+}
+
+.hero-container.is-revealed .hero-slide:first-child .cta-button {
+  animation: heroPopBounce 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+}
+
+/* Responsif Mobile: arah geser disesuaikan karena text-align: right */
+@media (max-width: 768px) {
+  @keyframes heroClipSlideInMobile {
+    0% {
+      opacity: 0;
+      clip-path: inset(0 0 0 100%);
+      transform: translateX(24px);
+    }
+    100% {
+      opacity: 1;
+      clip-path: inset(0 0 0 0%);
+      transform: translateX(0);
+    }
+  }
+
+  .hero-container.is-revealed .hero-slide:first-child .hero-title {
+    animation: heroClipSlideInMobile 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+  }
+}
+
+/* Aksesibilitas untuk user yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  .hero-container .toggle-wrapper,
+  .hero-container .hero-slide:first-child .hero-title,
+  .hero-container .hero-slide:first-child .feature-item,
+  .hero-container .hero-slide:first-child .cta-button {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

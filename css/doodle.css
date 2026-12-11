@@ -1,0 +1,225 @@
+.site-footer {
+  background-color: #fff7f7;
+  color: #475569;
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 64px 24px 36px;
+  box-sizing: border-box;
+  margin-top: 10vh;
+}
+
+.site-footer *,
+.site-footer *::before,
+.site-footer *::after {
+  box-sizing: border-box;
+}
+
+.footer-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1.15fr 1.15fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Kolom 1: Canvas Doodle + Caption */
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-doodle-wrap {
+  width: 130px;
+  aspect-ratio: 553 / 1174;
+  max-height: 140px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  margin-bottom: 14px;
+}
+
+.footer-doodle-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-brand-caption {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+/* Heading Kolom */
+.footer-heading {
+  margin: 0 0 16px 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* Kolom 2: Address */
+.footer-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #526071;
+}
+
+.footer-text a {
+  color: #526071;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-text a:hover {
+  color: #9f1d24;
+  text-decoration: underline;
+}
+
+.footer-wa {
+  margin-top: 22px;
+}
+
+/* Kolom 3: Related Links */
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #526071;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: #9f1d24;
+  transform: translateX(2px);
+}
+
+/* Kolom 4: Social Media Icons */
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.footer-socials a {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #9f1d24;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-socials a:hover {
+  background-color: #9f1d24;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Store Badges (Google Play & App Store) */
+.footer-store-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 155px;
+}
+
+.store-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background-color: #0b0b0c;
+  border: 1px solid #333338;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.store-badge:hover {
+  background-color: #1f1f24;
+  transform: translateY(-2px);
+}
+
+.store-badge div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.store-badge small {
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  color: #d1d5db;
+}
+
+.store-badge strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Garis Pembatas Bawah */
+.footer-bottom {
+  max-width: 1160px;
+  margin: 48px auto 0;
+}
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 0;
+}
+
+/* Responsif Tablet & Mobile */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+  }
+
+  .footer-brand-col {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-footer {
+    padding: 44px 20px 28px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-brand-col {
+    align-items: center;
+    text-align: center;
+  }
+}
